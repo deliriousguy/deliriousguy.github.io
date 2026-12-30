@@ -1,0 +1,300 @@
+/* Projects, Experience, Videos and Training pages. Colors and type come from STYLE_GUIDE.md. */
+/* 1. SETTINGS: change a color or a space here and it changes everywhere */
+:root {
+  --ink: #15181c;
+  --muted: #4a5258;
+  --paper: #f4f6f5;
+  --tint: #e6eae8;
+  --line: #cfd4d1;
+  --field-line: #5a6168;
+  --navy: #15181c;
+  --navy-line: #5a6168;
+  --navy-text: #e2e6e4;
+  --blue: #0057b8;
+  --yellow: #f5c400;
+
+  --s1: 0.25rem;
+  --s2: 0.5rem;
+  --s3: 1rem;
+  --s4: 1.5rem;
+  --s5: 2.5rem;
+  --s6: 4rem;
+  --s7: 6rem;
+
+  --text-small: 1rem;
+  --text-body: 1.125rem;
+  --text-lead: clamp(1.25rem, 1.1rem + 0.7vw, 1.5rem);
+  --text-h3: 1.35rem;
+  --text-h2: clamp(1.75rem, 1.5rem + 1.2vw, 2.5rem);
+  --text-h1: clamp(2.5rem, 1.6rem + 4.4vw, 5.5rem);
+
+  --body: "Instrument Sans", system-ui, sans-serif;
+  --display: Archivo, system-ui, sans-serif;
+  --radius: 0;
+}
+
+/* 2. BASE */
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 var(--text-body) / 1.6 var(--body);
+}
+
+h1, h2, h3 {
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 600;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+h1 { font-size: var(--text-h1); line-height: 0.95; }
+h2 { font-size: var(--text-h2); color: var(--navy); }
+h3 { font-size: var(--text-h3); color: var(--navy); }
+
+p, ul, ol, dl, dd, figure { margin: 0; }
+p { max-width: 65ch; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: var(--blue); text-underline-offset: 0.2em; }
+a:hover { text-decoration-thickness: 2px; }
+code { font-size: 0.95em; overflow-wrap: anywhere; }
+
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+.hero :focus-visible, .site-footer :focus-visible { outline-color: var(--yellow); }
+
+.wrap { width: min(100% - 2.5rem, 72rem); margin-inline: auto; }
+.section { padding-block: var(--s6); }
+.section + .section { border-top: 1px solid var(--line); }
+.section h2 { margin-bottom: var(--s4); }
+.stack > * + * { margin-top: var(--s3); }
+.stack > h3 { margin-top: var(--s4); }
+.stack > h2 + h3, .stack > h3:first-child { margin-top: 0; }
+.stack > h3 + p { margin-top: var(--s1); }
+.lead { font-size: var(--text-lead); line-height: 1.45; }
+
+.skip-link {
+  position: absolute;
+  left: var(--s3);
+  top: -5rem;
+  z-index: 1;
+  padding: var(--s2) var(--s3);
+  background: var(--yellow);
+  color: var(--ink);
+}
+.skip-link:focus { top: var(--s2); }
+
+/* 3. HEADER AND NAVIGATION */
+.site-header .wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s2) var(--s5);
+  padding-block: var(--s3);
+}
+
+.brand {
+  font: 600 1.5rem / 1.2 var(--display);
+  color: var(--navy);
+  text-decoration: none;
+}
+
+.site-nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--s4);
+  padding: 0;
+  list-style: none;
+}
+
+.site-nav a {
+  display: block;
+  padding-block: var(--s2);
+  border-bottom: 3px solid transparent;
+  color: var(--ink);
+  text-decoration: none;
+}
+.site-nav a:hover { border-color: var(--line); }
+.site-nav a[aria-current] { border-color: var(--blue); color: var(--blue); }
+
+/* 4. HERO (home) AND PAGE TITLE (other pages) */
+.hero, .page-title { background: var(--navy); color: var(--paper); }
+.hero-text { padding: var(--s6) 1.25rem var(--s3); }
+.hero .role { margin-top: var(--s3); font-size: var(--text-lead); font-weight: 600; line-height: 1.35; color: var(--yellow); }
+.hero .lead { margin-top: var(--s4); max-width: 34ch; color: var(--navy-text); }
+.hero a:not(.button) { color: var(--paper); }
+
+.page-title .wrap { padding-block: var(--s6) var(--s5); }
+.page-title h1 { font-size: clamp(2.75rem, 2rem + 3.4vw, 4.5rem); }
+.page-title .lead { margin-top: var(--s3); color: var(--navy-text); }
+
+.actions { display: flex; flex-wrap: wrap; gap: var(--s3); margin-top: var(--s5); }
+.button {
+  display: inline-block;
+  padding: 0.75rem var(--s4);
+  border: 2px solid var(--yellow);
+  border-radius: var(--radius);
+  background: var(--yellow);
+  color: var(--ink);
+  font: 600 var(--text-body) / 1.3 var(--body);
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 150ms ease-out, color 150ms ease-out;
+}
+.button:hover { background: var(--paper); }
+.button.quiet { border-color: var(--navy-text); background: transparent; color: var(--paper); }
+.button.quiet:hover { background: var(--paper); color: var(--ink); }
+.button.blue { border-color: var(--blue); background: var(--blue); color: var(--paper); }
+.button.blue:hover { background: var(--navy); }
+
+/* 5. CONTENT LAYOUTS */
+.split { display: grid; gap: var(--s5); align-items: start; }
+.split + .split { margin-top: var(--s5); }
+.portrait { max-width: 20rem; }
+
+figure img { border-radius: var(--radius); }
+figcaption { margin-top: var(--s2); font-size: var(--text-small); line-height: 1.5; color: var(--muted); }
+figcaption strong { display: block; color: var(--ink); }
+
+/* Ruled rows: a name on the left, the detail on the right */
+.rows > div { display: grid; gap: var(--s1) var(--s5); padding-block: var(--s3); border-top: 1px solid var(--line); }
+.rows > div:last-child { border-bottom: 1px solid var(--line); }
+.after-cards { margin-top: var(--s5); }
+.rows dt { font: 600 var(--text-h3) / 1.25 var(--display); color: var(--navy); }
+
+.cards { display: grid; gap: var(--s5) var(--s4); }
+.cards h3 { margin-top: var(--s3); }
+.cards p { margin-top: var(--s2); }
+.cards.even img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+
+/* 6. DRAWING DETAILS: numbered balloons on a photo match the parts list */
+.ballooned { position: relative; }
+.balloon {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  margin: -1.125rem 0 0 -1.125rem;
+  border: 2px solid var(--navy);
+  border-radius: 50%;
+  background: var(--paper);
+  color: var(--navy);
+  font: 600 1.25rem / 1 var(--display);
+}
+.balloon { transition: background-color 150ms ease-out, scale 150ms ease-out; }
+.balloon-1 { left: 27%; top: 40%; }
+.balloon-2 { left: 32%; top: 65%; }
+.balloon-3 { left: 80%; top: 76%; }
+.balloon-4 { left: 93%; top: 46%; }
+
+.parts { width: 100%; border-collapse: collapse; font-size: var(--text-small); line-height: 1.45; }
+.parts caption { padding-bottom: var(--s2); text-align: left; font: 600 var(--text-h3) / 1.2 var(--display); color: var(--navy); }
+.parts th, .parts td { padding: var(--s2); border: 1px solid var(--line); text-align: left; vertical-align: top; }
+.parts thead th { background: var(--tint); }
+.parts th[scope="row"] { text-align: center; font-variant-numeric: tabular-nums; }
+
+/* Pointing at a row in the parts list lights up its balloon */
+.parts tbody tr:hover { background: var(--tint); }
+.split:has(.part-1:hover) .balloon-1,
+.split:has(.part-2:hover) .balloon-2,
+.split:has(.part-3:hover) .balloon-3,
+.split:has(.part-4:hover) .balloon-4 { background: var(--yellow); scale: 1.3; }
+
+/* Video list */
+.library { display: grid; gap: var(--s5) var(--s6); }
+.video-list { margin-top: var(--s2); padding: 0; list-style: none; }
+.video-list li { display: flex; justify-content: space-between; gap: var(--s3); padding-block: var(--s3); border-top: 1px solid var(--line); }
+.time { color: var(--muted); font-variant-numeric: tabular-nums; }
+
+/* Work history: a line that draws itself down the page as you scroll */
+.timeline { position: relative; padding-left: var(--s4); }
+.timeline::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 4px; background: var(--blue); transform-origin: top; }
+
+/* 7. CONTACT FORM */
+.contact { background: var(--tint); }
+.field { display: grid; gap: var(--s2); }
+label { font-weight: 600; }
+input, textarea {
+  width: 100%;
+  padding: 0.75rem;
+  border: 1px solid var(--field-line);
+  border-radius: var(--radius);
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+}
+textarea { min-height: 9rem; resize: vertical; }
+.trap { display: none; }
+
+/* 8. FOOTER: laid out like the title block of an engineering drawing */
+.site-footer { padding-block: var(--s5); background: var(--navy); color: var(--paper); }
+.title-block { display: grid; grid-template-columns: 1fr 1fr; border: solid var(--navy-line); border-width: 1px 0 0 1px; }
+.title-block > div { padding: var(--s2) var(--s3); border: solid var(--navy-line); border-width: 0 1px 1px 0; }
+.title-block .wide { grid-column: 1 / -1; }
+.title-block dt { font-size: var(--text-small); color: var(--navy-text); }
+.title-block dd { font: 600 1.25rem / 1.3 var(--display); }
+.title-block a { display: inline-block; margin-right: var(--s4); padding-block: var(--s1); color: var(--paper); }
+
+/* 9. WIDER SCREENS */
+@media (min-width: 40rem) {
+  .cards, .library { grid-template-columns: 1fr 1fr; }
+  .title-block { grid-template-columns: 2fr 2fr 1fr 1fr; }
+  .title-block .wide { grid-column: span 2; }
+  .title-block .full { grid-column: 1 / -1; }
+}
+
+@media (min-width: 56rem) {
+  html { scroll-padding-top: 6rem; }
+  .site-header { position: sticky; top: 0; z-index: 1; background: var(--paper); border-bottom: 1px solid var(--line); }
+  .section { padding-block: var(--s7); }
+  .split { grid-template-columns: 1fr 1fr; gap: var(--s6); }
+  .split.middle { align-items: center; }
+  .split.about { grid-template-columns: 1fr 20rem; }
+  .split + .split { margin-top: var(--s6); }
+  .rows > div { grid-template-columns: 16rem 1fr; }
+  .split .rows > div { grid-template-columns: 10rem 1fr; }
+
+  .hero { display: grid; grid-template-columns: 1fr 1fr; min-height: min(44rem, 82vh); }
+  .hero-text {
+    align-self: center;
+    padding-block: var(--s5);
+    padding-inline: max(1.25rem, (100vw - 72rem) / 2) var(--s5);
+  }
+}
+
+/* 10. MOTION: off for anyone whose device asks for less of it */
+@media (prefers-reduced-motion: no-preference) {
+  /* Pages fade into each other instead of flashing */
+  @view-transition { navigation: auto; }
+  html { scroll-behavior: smooth; }
+
+  /* Content rises into place as it scrolls into view. Browsers without this feature show it in place. */
+  @supports (animation-timeline: view()) {
+    .cards > article, .split > figure, .portrait, .library > section {
+      animation: rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 70%;
+    }
+    .timeline::before {
+      animation: draw linear both;
+      animation-timeline: view();
+      animation-range: entry 40% cover 55%;
+    }
+  }
+}
+
+@keyframes rise { from { translate: 0 3rem; } }
+@keyframes draw { from { transform: scaleY(0); } }
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}
+
+main{padding-top:60px}
+h1,h2,h3{font-weight:800;letter-spacing:-.03em}h1{font-variation-settings:"wdth" 112}

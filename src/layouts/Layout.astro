@@ -1,0 +1,61 @@
+---
+// The frame around every page: head tags, top bar and footer. Change the menu here and every page follows.
+import '../styles/base.css';
+import archivo from '@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2?url';
+
+const { title, description, path } = Astro.props;
+const url = new URL(path, Astro.site).href;
+const menu = [['/projects', 'Projects'], ['/experience', 'Experience'], ['/videos', 'Videos'], ['/extra', 'Training'], ['/resume', 'Resume']];
+const person = {
+  '@context': 'https://schema.org', '@type': 'Person', name: 'Jeffery Baker', url: 'https://jlb-robotics.me/',
+  image: 'https://jlb-robotics.me/assets/img/jeffery-baker-800.webp', jobTitle: 'Solutions Architect',
+  worksFor: { '@type': 'Organization', name: 'Automation Engineering Company (AEC)', url: 'https://www.teamaec.com' },
+  alumniOf: { '@type': 'CollegeOrUniversity', name: 'Lone Star College North Harris' },
+  knowsAbout: ['Industrial robotics', 'Robotic cell design', 'End-of-arm tooling', 'SolidWorks', 'PLC programming'],
+  sameAs: ['https://www.linkedin.com/in/jeffery-baker-15b767218/', 'https://www.youtube.com/@jlbrobotics'],
+};
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{title}</title>
+  <meta name="description" content={description}>
+  <link rel="canonical" href={url}>
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Jeffery Baker">
+  <meta property="og:title" content={title}>
+  <meta property="og:description" content={description}>
+  <meta property="og:url" content={url}>
+  <meta property="og:image" content="https://jlb-robotics.me/assets/img/share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Jeffery Baker, Solutions Architect, beside a yellow FANUC robot arm">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.ico?v=3">
+  <link rel="preload" href={archivo} as="font" type="font/woff2" crossorigin>
+  <script type="application/ld+json" set:html={JSON.stringify(person)}></script>
+  <!-- Visitor counter. The script is a copy kept on this site, so no code loads from another server. -->
+  <script is:inline data-goatcounter="https://jeffery-baker.goatcounter.com/count" async src="/assets/count.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="bar">
+    <a class="logo" href="/">jlb-robotics.me</a>
+    <nav aria-label="Main">
+      {menu.map(([href, name]) => <a href={href} aria-current={href === path ? 'page' : undefined}>{name}</a>)}
+      <a class="cta" href="/#contact">Contact</a>
+    </nav>
+  </header>
+  <slot name="stage" />
+  <main id="main">
+    <slot />
+  </main>
+  <footer>
+    <nav aria-label="All pages"><a href="/">Home</a>{menu.map(([href, name]) => <a href={href}>{name}</a>)}</nav>
+    <span>Jeffery Baker, Houston area, Texas</span>
+    <span>Robot model: FANUC M-20D/25 by FANUC America Corporation and FANUC CORPORATION, <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a>, simplified and recolored. Not endorsed by FANUC.</span>
+  </footer>
+</body>
+</html>

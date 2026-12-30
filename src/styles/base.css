@@ -1,0 +1,18 @@
+/* Shared by every page: colors, fonts, the top bar, buttons and the footer. See STYLE_GUIDE.md. */
+@font-face{font-family:Archivo;src:url(../../node_modules/@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+@font-face{font-family:"Instrument Sans";src:url(../../node_modules/@fontsource-variable/instrument-sans/files/instrument-sans-latin-wght-normal.woff2) format("woff2");font-weight:400 700;font-display:swap}
+:root{color-scheme:light;--ink:#15181c;--floor:#f4f6f5;--steel:#cfd4d1;--yellow:#f5c400;--blue:#0057b8;--g:max(4.5vw,18px)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--floor);color:var(--ink);font:18px/1.5 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.skip{position:fixed;z-index:9;left:8px;top:-60px;background:var(--ink);color:#fff;padding:12px 16px}.skip:focus{top:8px}
+.bar{position:fixed;z-index:6;inset:0 0 auto;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:10px var(--g);background:#f4f6f5fd}
+.bar a{color:inherit;text-decoration:none;font-weight:600;font-size:16px;padding:10px 0}.bar nav{display:flex;gap:clamp(14px,2vw,30px)}.bar nav a:hover,.bar nav a[aria-current]{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
+.bar .cta{background:var(--ink);color:#fff;padding:10px 18px}
+/* On phones the bar keeps the logo and Contact; the full menu sits in the footer */
+@media(max-width:760px){.bar nav a:not(.cta){display:none}}
+.btn,form button{display:inline-block;background:var(--ink);color:#fff;border:0;font:600 18px "Instrument Sans",sans-serif;text-decoration:none;padding:16px 24px;cursor:pointer;justify-self:start}.btn:hover,form button:hover{background:var(--blue)}
+footer{position:relative;z-index:3;background:var(--ink);color:#fff;display:flex;flex-wrap:wrap;gap:12px 48px;justify-content:space-between;padding:28px var(--g);font-size:15px}footer a{color:inherit}footer :focus-visible{outline-color:var(--yellow)}footer span+span{max-width:64ch}
+footer nav{flex-basis:100%;display:flex;flex-wrap:wrap;gap:4px 24px}footer nav a{font-weight:600;font-size:16px;padding:10px 0}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
