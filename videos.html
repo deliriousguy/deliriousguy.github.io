@@ -5,194 +5,96 @@ layout: null
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Videos | Jeffery Baker - Solutions Architect</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Videos | Jeffery Baker</title>
+  <meta name="description" content="Jeffery’s Knowledge is Jeffery Baker’s YouTube channel about robots and technical builds, including an introduction to Universal Robots.">
+  <link rel="canonical" href="https://jlb-robotics.me/videos">
 
-  <link rel="shortcut icon" type="image/x-icon" href="/favicon.ico?v=3">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Jeffery Baker">
+  <meta property="og:title" content="Videos | Jeffery Baker">
+  <meta property="og:description" content="Jeffery’s Knowledge is Jeffery Baker’s YouTube channel about robots and technical builds, including an introduction to Universal Robots.">
+  <meta property="og:url" content="https://jlb-robotics.me/videos">
+  <meta property="og:image" content="https://jlb-robotics.me/assets/img/share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Jeffery Baker, Solutions Architect, beside a yellow FANUC robot arm">
+  <meta name="twitter:card" content="summary_large_image">
 
-  <script data-goatcounter="https://jeffery-baker.goatcounter.com/count"
-          async src="//gc.zgo.at/count.js"></script>
+  <link rel="icon" href="/favicon.ico?v=3">
+  <link rel="preload" href="/assets/fonts/barlow-condensed-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/site.css">
 
-  <style>
-    *, *::before, *::after {
-      box-sizing: border-box;
-    }
-
-    html, body {
-      margin: 0;
-      padding: 0;
-      background-image: url('tech-bg.jpg') !important;
-      background-size: cover !important;
-      background-position: center !important;
-      background-attachment: fixed !important;
-      background-color: #010b1a !important;
-      color: #ffffff !important;
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    }
-
-    .wrapper {
-      max-width: 940px !important;
-      margin: 40px auto !important;
-      padding: 40px !important;
-      background: rgba(1, 11, 26, 0.88) !important;
-      border: 1px solid #00d2ff !important;
-      border-radius: 10px !important;
-      box-shadow: 0 0 30px rgba(0, 210, 255, 0.28) !important;
-      backdrop-filter: blur(6px);
-    }
-
-    .site-header {
-      text-align: center;
-      margin-bottom: 25px;
-      padding-bottom: 20px;
-      border-bottom: 1px solid rgba(0, 210, 255, 0.25);
-    }
-
-    .site-header h1 {
-      margin: 0 0 8px 0;
-      font-size: 2rem;
-      letter-spacing: 0.04em;
-      color: #00d2ff !important;
-      text-shadow: 0 0 10px rgba(0, 210, 255, 0.45);
-    }
-
-    .role-badge {
-      display: inline-block;
-      font-family: monospace;
-      font-size: 0.95rem;
-      color: #ffffff !important;
-      background: rgba(0, 210, 255, 0.12);
-      border: 1px solid rgba(0, 210, 255, 0.4);
-      padding: 6px 14px;
-      border-radius: 20px;
-    }
-
-    .role-badge a {
-      color: #00d2ff !important;
-      text-decoration: none;
-      font-weight: bold;
-    }
-
-    .nav-container {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 12px;
-      margin-bottom: 40px;
-    }
-
-    .nav-link {
-      font-weight: bold;
-      color: #00d2ff !important;
-      text-decoration: none !important;
-      white-space: nowrap;
-      padding: 12px 22px;
-      font-family: monospace;
-      font-size: 15px;
-      border: 1px solid rgba(0, 210, 255, 0.25) !important;
-      border-radius: 5px !important;
-      background: rgba(1, 11, 26, 0.5);
-      transition: all 0.25s ease;
-      text-align: center;
-    }
-
-    .nav-link:hover {
-      background: rgba(0, 210, 255, 0.15) !important;
-      border-color: #00d2ff !important;
-      box-shadow: 0 0 12px rgba(0, 210, 255, 0.45) !important;
-    }
-
-    .nav-link.active {
-      background: rgba(0, 210, 255, 0.2) !important;
-      border-color: #00d2ff !important;
-      box-shadow: 0 0 15px rgba(0, 210, 255, 0.5) !important;
-    }
-
-    .yt-cta-box {
-      text-align: center;
-      padding: 45px 20px;
-      background: rgba(0, 210, 255, 0.04);
-      border: 1px solid rgba(0, 210, 255, 0.25);
-      border-radius: 8px;
-    }
-
-    .yt-button {
-      display: inline-block;
-      font-family: monospace;
-      font-size: 1.05rem;
-      font-weight: bold;
-      color: #00d2ff !important;
-      text-decoration: none !important;
-      padding: 16px 28px;
-      border: 1px solid #00d2ff;
-      border-radius: 6px;
-      background: rgba(0, 210, 255, 0.12);
-      box-shadow: 0 0 15px rgba(0, 210, 255, 0.35);
-      transition: all 0.3s ease;
-    }
-
-    .yt-button:hover {
-      background: rgba(0, 210, 255, 0.25);
-      box-shadow: 0 0 25px rgba(0, 210, 255, 0.7);
-      transform: translateY(-2px);
-    }
-
-    @media (max-width: 768px) {
-      html, body {
-        background-attachment: scroll !important;
-      }
-      .wrapper {
-        margin: 15px 12px !important;
-        padding: 22px 18px !important;
-      }
-      .site-header h1 {
-        font-size: 1.55rem;
-      }
-      .role-badge {
-        font-size: 0.82rem;
-      }
-      .nav-container {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 10px;
-      }
-      .nav-link {
-        font-size: 13px !important;
-        padding: 10px 8px !important;
-      }
-      .yt-button {
-        font-size: 0.9rem;
-        padding: 14px 16px;
-        width: 100%;
-      }
-    }
-  </style>
+  <script data-goatcounter="https://jeffery-baker.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
 
-  <div class="wrapper">
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="./">Jeffery Baker</a>
+      <nav class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="./">Home</a></li>
+          <li><a href="projects">Projects</a></li>
+          <li><a href="experience">Experience</a></li>
+          <li><a href="videos" aria-current="page">Videos</a></li>
+          <li><a href="extra">Training</a></li>
+          <li><a href="Jeffery_Baker_Resume.pdf">Resume (PDF)</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
 
-    <div class="site-header">
-      <h1>JEFFERY BAKER</h1>
-      <div class="role-badge">
-        Solutions Architect @ <a href="https://www.teamaec.com" target="_blank">Automation Engineering Company (AEC)</a>
+  <main id="main">
+    <div class="page-title">
+      <div class="wrap">
+        <h1>Videos</h1>
+        <p class="lead">Robots and technical builds on my YouTube channel, Jeffery’s Knowledge</p>
+        <div class="actions">
+          <a class="button" href="https://www.youtube.com/@jlbrobotics">Watch on YouTube</a>
+        </div>
       </div>
     </div>
 
-    <div class="nav-container">
-      <a href="./" class="nav-link">[ HOME ]</a>
-      <a href="videos" class="nav-link active">[ VIDEOS ]</a>
-      <a href="Jeffery_Baker_Resume.pdf" target="_blank" class="nav-link">[ RESUME ]</a>
-      <a href="extra" class="nav-link">[ EXTRA ]</a>
+    <section class="section" aria-labelledby="ur">
+      <div class="wrap split">
+        <figure>
+          <img src="assets/img/ur-robot-640.webp"
+               srcset="assets/img/ur-robot-640.webp 640w, assets/img/ur-robot-1280.webp 1280w"
+               sizes="(min-width: 56rem) 34rem, 90vw"
+               width="1280" height="720" loading="lazy"
+               alt="Universal Robots arm with a gripper mounted on a table beside its teach pendant and two blocks">
+          <figcaption>The Universal Robots arm from the video</figcaption>
+        </figure>
+        <div class="stack">
+          <h2 id="ur">Introduction to Universal Robots</h2>
+          <p>What you learn:</p>
+          <ul>
+            <li>Turning on the system and initializing the arm</li>
+            <li>The basics of the teach pendant</li>
+            <li>Moving the arm by hand with Freedrive</li>
+            <li>Setting waypoints and making a program</li>
+            <li>Activating a gripper</li>
+          </ul>
+          <p><a href="https://www.youtube.com/@jlbrobotics">Find it on my channel</a></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <dl class="title-block">
+        <div><dt>Name</dt><dd>Jeffery Baker</dd></div>
+        <div><dt>Title</dt><dd>Solutions Architect</dd></div>
+        <div><dt>Sheet</dt><dd>4 of 5</dd></div>
+        <div><dt>Page</dt><dd>Videos</dd></div>
+        <div class="wide"><dt>Location</dt><dd>Houston area, Texas</dd></div>
+        <div class="wide"><dt>Last revised</dt><dd><time datetime="2026-12">December 2026</time></dd></div>
+        <div class="wide full"><dt>Elsewhere</dt><dd><a href="https://www.linkedin.com/in/jeffery-baker-15b767218/">LinkedIn</a><a href="https://www.youtube.com/@jlbrobotics">YouTube</a><a href="mailto:jbaker@teamaec.com">Email</a></dd></div>
+      </dl>
     </div>
-
-    <div class="yt-cta-box">
-      <a href="https://youtube.com/@jlbrobotics?si=rdboNTktWYJEn2gh" target="_blank" class="yt-button">
-        &gt; [ CLICK HERE TO VISIT MY YOUTUBE CHANNEL ] &lt;
-      </a>
-    </div>
-
-  </div>
-
+  </footer>
 </body>
 </html>

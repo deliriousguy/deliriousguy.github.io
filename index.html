@@ -5,503 +5,233 @@ layout: null
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Jeffery Baker | Solutions Architect - Automation Engineering Company</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jeffery Baker | Solutions Architect, Industrial Robotics</title>
+  <meta name="description" content="Jeffery Baker is a Solutions Architect at Automation Engineering Company in the Houston area, designing robotic cells, end-of-arm tooling and plant layouts.">
+  <link rel="canonical" href="https://jlb-robotics.me/">
 
-  <link rel="shortcut icon" type="image/x-icon" href="/favicon.ico?v=3">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Jeffery Baker">
+  <meta property="og:title" content="Jeffery Baker | Solutions Architect, Industrial Robotics">
+  <meta property="og:description" content="Jeffery Baker is a Solutions Architect at Automation Engineering Company in the Houston area, designing robotic cells, end-of-arm tooling and plant layouts.">
+  <meta property="og:url" content="https://jlb-robotics.me/">
+  <meta property="og:image" content="https://jlb-robotics.me/assets/img/share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Jeffery Baker, Solutions Architect, beside a yellow FANUC robot arm">
+  <meta name="twitter:card" content="summary_large_image">
 
-  <script data-goatcounter="https://jeffery-baker.goatcounter.com/count"
-          async src="//gc.zgo.at/count.js"></script>
+  <link rel="icon" href="/favicon.ico?v=3">
+  <link rel="preload" href="/assets/fonts/barlow-condensed-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/site.css">
 
-  <style>
-    /* 1. GLOBAL RESET & TECH BACKGROUND */
-    *, *::before, *::after {
-      box-sizing: border-box;
-    }
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Jeffery Baker",
+    "url": "https://jlb-robotics.me/",
+    "image": "https://jlb-robotics.me/assets/img/jeffery-baker-800.webp",
+    "jobTitle": "Solutions Architect",
+    "worksFor": {
+      "@type": "Organization",
+      "name": "Automation Engineering Company (AEC)",
+      "url": "https://www.teamaec.com"
+    },
+    "alumniOf": {
+      "@type": "CollegeOrUniversity",
+      "name": "Lone Star College North Harris"
+    },
+    "knowsAbout": [
+      "Industrial robotics",
+      "Robotic cell design",
+      "End-of-arm tooling",
+      "SolidWorks",
+      "PLC programming"
+    ],
+    "sameAs": [
+      "https://www.linkedin.com/in/jeffery-baker-15b767218/",
+      "https://www.youtube.com/@jlbrobotics"
+    ]
+  }
+  </script>
 
-    html, body {
-      margin: 0;
-      padding: 0;
-      background-image: url('tech-bg.jpg') !important;
-      background-size: cover !important;
-      background-position: center !important;
-      background-attachment: fixed !important;
-      background-color: #010b1a !important;
-      color: #ffffff !important;
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    /* Force standard SDR rendering so Chrome/Edge won't blow out monitors or whiteboards */
-    img {
-      dynamic-range-limit: standard;
-      filter: brightness(0.99) contrast(1.01);
-    }
-
-    /* 2. MAIN CONTENT CONTAINER (Removed backdrop-filter blur for sharp image rendering) */
-    .wrapper {
-      max-width: 940px !important;
-      margin: 40px auto !important;
-      padding: 40px !important;
-      background: rgba(1, 11, 26, 0.90) !important;
-      border: 1px solid #00d2ff !important;
-      border-radius: 10px !important;
-      box-shadow: 0 0 30px rgba(0, 210, 255, 0.28) !important;
-    }
-
-    /* 3. TOP IDENTITY HEADER */
-    .site-header {
-      text-align: center;
-      margin-bottom: 25px;
-      padding-bottom: 20px;
-      border-bottom: 1px solid rgba(0, 210, 255, 0.25);
-    }
-
-    .site-header h1 {
-      margin: 0 0 8px 0;
-      font-size: 2rem;
-      letter-spacing: 0.04em;
-      color: #00d2ff !important;
-      text-shadow: 0 0 10px rgba(0, 210, 255, 0.45);
-    }
-
-    .role-badge {
-      display: inline-block;
-      font-family: monospace;
-      font-size: 0.95rem;
-      color: #ffffff !important;
-      background: rgba(0, 210, 255, 0.12);
-      border: 1px solid rgba(0, 210, 255, 0.4);
-      padding: 6px 14px;
-      border-radius: 20px;
-    }
-
-    .role-badge a {
-      color: #00d2ff !important;
-      text-decoration: none;
-      font-weight: bold;
-    }
-
-    .role-badge a:hover {
-      text-decoration: underline;
-    }
-
-    /* 4. NAVIGATION TABS */
-    .nav-container {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 12px;
-      margin-bottom: 35px;
-    }
-
-    .nav-link {
-      font-weight: bold;
-      color: #00d2ff !important;
-      text-decoration: none !important;
-      white-space: nowrap;
-      padding: 12px 22px;
-      font-family: monospace;
-      font-size: 15px;
-      border: 1px solid rgba(0, 210, 255, 0.25) !important;
-      border-radius: 5px !important;
-      background: rgba(1, 11, 26, 0.5);
-      transition: all 0.25s ease;
-      text-align: center;
-    }
-
-    .nav-link:hover {
-      background: rgba(0, 210, 255, 0.15) !important;
-      border-color: #00d2ff !important;
-      box-shadow: 0 0 12px rgba(0, 210, 255, 0.45) !important;
-      transform: translateY(-1px);
-    }
-
-    .nav-link.active {
-      background: rgba(0, 210, 255, 0.2) !important;
-      border-color: #00d2ff !important;
-      box-shadow: 0 0 15px rgba(0, 210, 255, 0.5) !important;
-    }
-
-    /* 5. TYPOGRAPHY & DIVIDERS */
-    p, li, label, span, em, strong {
-      color: #ffffff !important;
-    }
-
-    h2, h3, a {
-      color: #00d2ff !important;
-      text-shadow: 0 0 5px rgba(0, 210, 255, 0.4);
-    }
-
-    h3 {
-      font-size: 1.25rem;
-      margin-top: 0;
-      margin-bottom: 18px;
-      letter-spacing: 0.02em;
-    }
-
-    p {
-      line-height: 1.65;
-      margin-top: 0;
-      margin-bottom: 18px;
-      font-size: 1.02rem;
-    }
-
-    ul {
-      margin-bottom: 20px;
-      padding-left: 20px;
-    }
-
-    li {
-      margin-bottom: 10px;
-      line-height: 1.55;
-    }
-
-    hr {
-      border: 0;
-      border-top: 1px solid rgba(0, 210, 255, 0.3);
-      margin: 32px 0;
-    }
-
-    /* 6. HERO SECTION (Same frame, fits full AEC logo & portrait cleanly) */
-    .hero-section {
-      display: flex;
-      gap: 32px;
-      align-items: center;
-      margin-top: 10px;
-    }
-
-    .hero-text {
-      flex: 1;
-    }
-
-    .hero-image {
-      flex: 0 0 34%;
-      max-width: 290px;
-    }
-
-    .hero-image img {
-      width: 100%;
-      height: auto;
-      border-radius: 8px;
-      border: 1px solid #00d2ff;
-      box-shadow: 0 0 18px rgba(0, 210, 255, 0.3);
-      display: block;
-    }
-
-    /* 7. CORE COMPETENCIES GRID */
-    .competencies-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 16px;
-      margin-bottom: 20px;
-      padding-left: 0;
-    }
-
-    .competencies-grid li {
-      background: rgba(0, 210, 255, 0.05);
-      border: 1px solid rgba(0, 210, 255, 0.22);
-      padding: 16px;
-      border-radius: 6px;
-      list-style-type: none;
-      margin-bottom: 0;
-      transition: all 0.25s ease;
-    }
-
-    .competencies-grid li:hover {
-      background: rgba(0, 210, 255, 0.1);
-      border-color: #00d2ff;
-      box-shadow: 0 0 12px rgba(0, 210, 255, 0.2);
-    }
-
-    .competencies-grid strong {
-      color: #00d2ff !important;
-      font-family: monospace;
-      font-size: 1.05rem;
-      display: block;
-      margin-bottom: 6px;
-    }
-
-    /* 8. FEATURED WORKSTATION FRAME (Same frame, no zoom-cropping) */
-    .workstation-card {
-      background: rgba(0, 210, 255, 0.04);
-      border: 1px solid rgba(0, 210, 255, 0.25);
-      border-radius: 8px;
-      padding: 18px;
-      margin-top: 20px;
-    }
-
-    .workstation-card img {
-      width: 100%;
-      height: auto;
-      border-radius: 6px;
-      border: 1px solid #00d2ff;
-      margin-bottom: 12px;
-      display: block;
-    }
-
-    .workstation-caption {
-      font-size: 0.95rem;
-      margin: 0;
-      color: #d8f6ff !important;
-    }
-
-    /* 9. CONTACT & FORM SECTION */
-    .contact-layout {
-      display: flex;
-      gap: 35px;
-      align-items: flex-start;
-      margin-top: 20px;
-    }
-
-    .contact-info {
-      flex: 1;
-    }
-
-    .contact-info ul {
-      list-style-type: none;
-      padding-left: 0;
-      margin: 0;
-    }
-
-    .contact-info li {
-      margin-bottom: 12px;
-      padding: 12px 14px;
-      background: rgba(0, 210, 255, 0.05);
-      border-left: 3px solid #00d2ff;
-      border-radius: 0 4px 4px 0;
-    }
-
-    .contact-form {
-      flex: 1.3;
-      background: rgba(0, 210, 255, 0.03);
-      border: 1px solid rgba(0, 210, 255, 0.2);
-      padding: 22px;
-      border-radius: 8px;
-    }
-
-    input, textarea {
-      width: 100%;
-      padding: 12px;
-      margin-bottom: 15px;
-      background: rgba(1, 11, 26, 0.75) !important;
-      border: 1px solid #00d2ff !important;
-      color: #ffffff !important;
-      border-radius: 4px;
-      font-family: monospace;
-      font-size: 14px;
-    }
-
-    input::placeholder, textarea::placeholder {
-      color: rgba(255, 255, 255, 0.45) !important;
-    }
-
-    .submit-btn {
-      background-color: #00d2ff;
-      color: #010b1a !important;
-      padding: 13px 24px;
-      border: none;
-      cursor: pointer;
-      font-weight: bold;
-      font-family: monospace;
-      font-size: 15px;
-      border-radius: 4px;
-      box-shadow: 0 0 12px rgba(0, 210, 255, 0.35);
-      width: 100%;
-      transition: all 0.25s ease;
-    }
-
-    .submit-btn:hover {
-      background-color: #33dbff;
-      box-shadow: 0 0 18px rgba(0, 210, 255, 0.65);
-    }
-
-    /* 10. MOBILE & TABLET OPTIMIZATION */
-    @media (max-width: 768px) {
-      html, body {
-        background-attachment: scroll !important;
-      }
-
-      .wrapper {
-        margin: 15px 12px !important;
-        padding: 22px 18px !important;
-      }
-
-      .site-header h1 {
-        font-size: 1.55rem;
-      }
-
-      .role-badge {
-        font-size: 0.82rem;
-        padding: 6px 10px;
-      }
-
-      .nav-container {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 10px;
-        margin-bottom: 25px;
-      }
-
-      .nav-link {
-        font-size: 13px !important;
-        padding: 10px 8px !important;
-      }
-
-      .hero-section {
-        flex-direction: column-reverse;
-        gap: 20px;
-        text-align: left;
-      }
-
-      .hero-image {
-        width: 100%;
-        max-width: 240px;
-        margin: 0 auto;
-      }
-
-      .competencies-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .contact-layout {
-        flex-direction: column;
-        gap: 24px;
-      }
-
-      .contact-info, .contact-form {
-        width: 100%;
-      }
-    }
-  </style>
+  <script data-goatcounter="https://jeffery-baker.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
 
-  <div class="wrapper">
-
-    <!-- TOP HEADER -->
-    <div class="site-header">
-      <h1>JEFFERY BAKER</h1>
-      <div class="role-badge">
-        Solutions Architect @ <a href="https://www.teamaec.com" target="_blank">Automation Engineering Company (AEC)</a>
-      </div>
-    </div>
-
-    <!-- NAVIGATION TABS -->
-    <div class="nav-container">
-      <a href="./" class="nav-link active">[ HOME ]</a>
-      <a href="videos" class="nav-link">[ VIDEOS ]</a>
-      <a href="Jeffery_Baker_Resume.pdf" target="_blank" class="nav-link">[ RESUME ]</a>
-      <a href="extra" class="nav-link">[ EXTRA ]</a>
-    </div>
-
-    <!-- HERO SECTION -->
-    <div class="hero-section">
-      <div class="hero-text">
-        <p>
-          I am a Solutions Architect at <strong>Automation Engineering Company (AEC)</strong>, where I partner with manufacturers to turn complex production challenges into practical, high-ROI automated systems. My day-to-day focus centers on conceptualizing turnkey robotic cells, designing 3D mechanical assemblies and floor layouts in SolidWorks, and programming industrial robots to hit demanding cycle-time and reliability targets.
-        </p>
-        <p>
-          Because I came into architecture through hands-on fabrication, electro-mechanical assembly, and field service—and am completing my A.A.S. in Robotics and Automated Manufacturing in December 2026—I design systems with the realities of the shop floor in mind. Outside of work, I share technical builds on my YouTube channel, <em>Jeffery's Knowledge</em>, and spend my free time studying, running, and reading.
-        </p>
-        <p>
-          <em>My core competencies and technical proficiencies are detailed below.</em>
-        </p>
-      </div>
-
-      <div class="hero-image">
-        <a href="Me_AEC_Logo_Above.jpg" target="_blank">
-          <img src="Me_AEC_Logo_Above.jpg" alt="Jeffery Baker - Solutions Architect at Automation Engineering Company">
-        </a>
-      </div>
-    </div>
-
-    <hr>
-
-    <!-- CORE COMPETENCIES -->
-    <h3>🛠️ Core Competencies</h3>
-    <ul class="competencies-grid">
-      <li>
-        <strong>Solutions Architecture</strong>
-        Turnkey Robotic Cell Concepts, Cycle-Time Analysis, End-of-Arm Tooling (EOAT) Selection, Technical Proposals.
-      </li>
-      <li>
-        <strong>CAD &amp; Mechanical Design</strong>
-        SolidWorks 3D Part &amp; Assembly Modeling, Custom Chuck Jaws &amp; Tooling, Plant Floor Layouts, 2D Engineering Prints.
-      </li>
-      <li>
-        <strong>Industrial Robotics &amp; Controls</strong>
-        Fanuc Robotics, Universal Robots (e-Series Pro Track Certified), Allen-Bradley (Studio 5000) &amp; Horner PLCs, IO-Link.
-      </li>
-      <li>
-        <strong>Fabrication &amp; Prototyping</strong>
-        Aerospace-Grade Aluminum MIG Welding, CNC Machining, Electro-Hydraulics &amp; Pneumatics, Additive Manufacturing (Bambu Lab P2S).
-      </li>
-    </ul>
-
-    <hr>
-
-    <!-- RECENT HIGHLIGHTS & CAD PREVIEW -->
-    <h3>🚀 Recent Highlights</h3>
-    <ul>
-      <li><strong>Current Role:</strong> Designing custom automated cells, EOAT tooling, and robot cycle-time solutions as a Solutions Architect at Automation Engineering Company (AEC).</li>
-      <li><strong>Industrial Robotics Training:</strong> Advanced Fanuc robotics programming (User/Tool frames, register logic, cycle timers, and palletizing offsets) &amp; IMTS / Automate 2026 participant.</li>
-      <li><strong>Credentials:</strong> Completing my <a href="https://www.lonestar.edu/programs-of-study/Engineering-Technician-AAS-Automated-Manufacturing-Technician.htm" target="_blank">A.A.S. in Robotics &amp; Automated Manufacturing</a> at Lone Star College (Graduating December 2026).</li>
-    </ul>
-
-    <div class="workstation-card">
-      <a href="20261002_165341.jpg" target="_blank">
-        <img src="20261002_165341.jpg" alt="SolidWorks 3D EOAT Jaw Design and Engineering Drawings">
-      </a>
-      <p class="workstation-caption">
-        <strong>SolidWorks Engineering Workflow:</strong> Designing custom 3-jaw chuck tooling and fixture fingers from 2D technical specifications to full 3D CAD assembly.
-      </p>
-    </div>
-
-    <hr>
-
-    <!-- QUICK CONNECT -->
-    <h3>📫 Quick Connect</h3>
-    <div class="contact-layout">
-
-      <div class="contact-info">
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="./">Jeffery Baker</a>
+      <nav class="site-nav" aria-label="Main">
         <ul>
-          <li>
-            <strong>Company:</strong><br>
-            <a href="https://www.teamaec.com" target="_blank">Automation Engineering Company (AEC)</a>
-          </li>
-          <li>
-            <strong>Work Email:</strong><br>
-            <a href="mailto:jbaker@teamaec.com">jbaker@teamaec.com</a>
-          </li>
-          <li>
-            <strong>Direct / Office:</strong><br>
-            Mobile: (864) 395-4268<br>
-            Main: (864) 679-8024
-          </li>
-          <li>
-            <strong>LinkedIn:</strong><br>
-            <a href="https://www.linkedin.com/in/jeffery-baker-15b767218/" target="_blank">Jeffery L Baker</a>
-          </li>
-          <li>
-            <strong>Personal Email:</strong><br>
-            <a href="mailto:Jlb107078@gmail.com">Jlb107078@gmail.com</a>
-          </li>
+          <li><a href="./" aria-current="page">Home</a></li>
+          <li><a href="projects">Projects</a></li>
+          <li><a href="experience">Experience</a></li>
+          <li><a href="videos">Videos</a></li>
+          <li><a href="extra">Training</a></li>
+          <li><a href="Jeffery_Baker_Resume.pdf">Resume (PDF)</a></li>
         </ul>
-      </div>
+      </nav>
+    </div>
+  </header>
 
-      <div class="contact-form">
-        <form action="https://formspree.io/f/mpqjeoyw" method="POST">
-          <label style="display: block; font-weight: bold; font-family: monospace; color: #00d2ff !important; margin-bottom: 12px;">Send a Quick Message:</label>
-          <input type="email" name="email" placeholder="Your Email" required>
-          <textarea name="message" placeholder="Your Message" style="height: 120px; resize: vertical;" required></textarea>
-          <button type="submit" class="submit-btn">SEND MESSAGE</button>
+  <main id="main">
+    <section class="hero" aria-labelledby="name">
+      <div class="hero-text">
+        <h1 id="name">Jeffery Baker</h1>
+        <p class="role">Solutions Architect, Automation Engineering Company</p>
+        <p class="lead">I design robotic cells for manufacturers, from the first concept and SolidWorks layout to the robot program.</p>
+        <div class="actions">
+          <a class="button" href="projects">See my projects</a>
+          <a class="button quiet" href="#contact">Contact me</a>
+        </div>
+      </div>
+      <figure class="hero-photo">
+        <img src="assets/img/fanuc-m20ib-640.webp"
+             srcset="assets/img/fanuc-m20ib-640.webp 640w, assets/img/fanuc-m20ib-1200.webp 1200w"
+             sizes="(min-width: 56rem) 50vw, 100vw"
+             width="1200" height="1267" fetchpriority="high"
+             alt="Yellow FANUC M-20iB/25 robot arm holding a gripper inside a fenced training cell">
+        <figcaption>FANUC M-20iB/25, programmed in training at FANUC America, Houston</figcaption>
+      </figure>
+    </section>
+
+    <section class="section" aria-labelledby="about">
+      <div class="wrap split about">
+        <div class="stack">
+          <h2 id="about">From the shop floor to the drawing</h2>
+          <p class="lead">I partner with manufacturers to turn complex production challenges into practical automated systems that hit their cycle-time and reliability targets.</p>
+          <p>I came into architecture through hands-on fabrication, electro-mechanical assembly and field service, so I design with the realities of the shop floor in mind.</p>
+          <p>I hold an Associate of Applied Science (A.A.S.) in Robotics - Automated Manufacturing from Lone Star College North Harris. Outside of work I share technical builds on my YouTube channel, <a href="videos">Jeffery’s Knowledge</a>, and spend my free time studying, running and reading.</p>
+        </div>
+        <div class="portrait">
+          <img src="assets/img/jeffery-baker-400.webp"
+               srcset="assets/img/jeffery-baker-400.webp 400w, assets/img/jeffery-baker-800.webp 800w"
+               sizes="20rem"
+               width="800" height="1000" loading="lazy"
+               alt="Jeffery Baker in a red AEC polo shirt, standing below the Automation Engineering Company logo">
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="competencies">
+      <div class="wrap">
+        <h2 id="competencies">Core competencies</h2>
+        <dl class="rows">
+          <div>
+            <dt>Solutions architecture</dt>
+            <dd>Turnkey robotic cell concepts, cycle-time analysis, end-of-arm tooling (EOAT) selection and technical proposals</dd>
+          </div>
+          <div>
+            <dt>CAD and mechanical design</dt>
+            <dd>SolidWorks 3D part and assembly modeling, custom chuck jaws and tooling, plant floor layouts and 2D engineering prints</dd>
+          </div>
+          <div>
+            <dt>Robotics and controls</dt>
+            <dd>FANUC robots, Universal Robots (e-Series Pro Track Certified), Allen-Bradley (Studio 5000) and Horner PLCs, IO-Link</dd>
+          </div>
+          <div>
+            <dt>Fabrication and prototyping</dt>
+            <dd>Aerospace-grade aluminum MIG welding, CNC machining, electro-hydraulics and pneumatics, 3D printing (Bambu Lab P2S)</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="highlights">
+      <div class="wrap">
+        <h2 id="highlights">Recent highlights</h2>
+        <div class="split photo-wide">
+          <figure>
+            <img src="assets/img/solidworks-eoat-640.webp"
+                 srcset="assets/img/solidworks-eoat-640.webp 640w, assets/img/solidworks-eoat-1280.webp 1280w"
+                 sizes="(min-width: 56rem) 41rem, 90vw"
+                 width="1280" height="624" loading="lazy"
+                 alt="Two monitors showing a yellow three-jaw gripper assembly and a jaw sketch in SolidWorks, with the gripper drawing open on a laptop in front">
+            <figcaption><strong>Custom jaw design in SolidWorks</strong> Three-jaw tooling and fixture fingers, taken from the 2D specification to a full 3D assembly</figcaption>
+          </figure>
+          <div class="stack">
+            <h3>Graduated from Lone Star College</h3>
+            <p>A.A.S. in <a href="https://www.lonestar.edu/programs-of-study/Engineering-Technician-AAS-Automated-Manufacturing-Technician.htm">Robotics - Automated Manufacturing</a>, <time datetime="2026-12-11">December 11, 2026</time></p>
+            <h3>FANUC programming course</h3>
+            <p>Four days of <a href="extra">HandlingTool Operation and Programming</a> at FANUC America in Houston, October 2026</p>
+            <h3>Automate and IMTS</h3>
+            <p>Attended both shows in 2026</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="projects">
+      <div class="wrap">
+        <h2 id="projects">Personal projects</h2>
+        <div class="cards even">
+          <article>
+            <img src="assets/img/speaker-printer-640.webp"
+                 width="640" height="599" loading="lazy"
+                 alt="Finished black Bluetooth speaker sitting on the 3D printer that made its enclosure">
+            <h3><a href="projects#speaker">ESP32 Bluetooth speaker</a></h3>
+            <p>A battery-powered stereo speaker with an enclosure I designed in SolidWorks and 3D printed</p>
+          </article>
+          <article>
+            <img src="assets/img/ultrasonic-sensor-640.webp"
+                 srcset="assets/img/ultrasonic-sensor-640.webp 640w, assets/img/ultrasonic-sensor-1280.webp 1280w"
+                 sizes="(min-width: 56rem) 34rem, 90vw"
+                 width="1280" height="919" loading="lazy"
+                 alt="Breadboard with an ultrasonic distance sensor, a lit green LED and jumper wires to a Raspberry Pi">
+            <h3><a href="projects#sensor">Ultrasonic distance monitor</a></h3>
+            <p>Real-time distance readings from a Raspberry Pi Zero 2 W, written in Python</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section contact" id="contact" aria-labelledby="connect">
+      <div class="wrap split">
+        <div class="stack">
+          <h2 id="connect">Quick connect</h2>
+          <p class="lead">Have a process you want to automate, or a question about something here? Send me a message.</p>
+          <dl class="rows">
+            <div><dt>Company</dt><dd><a href="https://www.teamaec.com">Automation Engineering Company (AEC)</a></dd></div>
+            <div><dt>Work email</dt><dd><a href="mailto:jbaker@teamaec.com">jbaker@teamaec.com</a></dd></div>
+            <div><dt>Work phone</dt><dd><a href="tel:+18646798024">(864) 679-8024</a></dd></div>
+            <div><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/jeffery-baker-15b767218/">Jeffery L Baker</a></dd></div>
+          </dl>
+        </div>
+        <form class="stack" action="https://formspree.io/f/mpqjeoyw" method="POST">
+          <div class="field">
+            <label for="email">Your email</label>
+            <input type="email" id="email" name="email" autocomplete="email" required>
+          </div>
+          <div class="field">
+            <label for="message">Your message</label>
+            <textarea id="message" name="message" required></textarea>
+          </div>
+          <!-- Spam trap: people never see this field, and Formspree drops messages that fill it in -->
+          <div class="trap">
+            <label for="trap">Leave this empty</label>
+            <input type="text" id="trap" name="_gotcha" tabindex="-1" autocomplete="off">
+          </div>
+          <button class="button blue" type="submit">Send message</button>
         </form>
       </div>
+    </section>
+  </main>
 
+  <footer class="site-footer">
+    <div class="wrap">
+      <dl class="title-block">
+        <div><dt>Name</dt><dd>Jeffery Baker</dd></div>
+        <div><dt>Title</dt><dd>Solutions Architect</dd></div>
+        <div><dt>Sheet</dt><dd>1 of 5</dd></div>
+        <div><dt>Page</dt><dd>Home</dd></div>
+        <div class="wide"><dt>Location</dt><dd>Houston area, Texas</dd></div>
+        <div class="wide"><dt>Last revised</dt><dd><time datetime="2026-12">December 2026</time></dd></div>
+        <div class="wide full"><dt>Elsewhere</dt><dd><a href="https://www.linkedin.com/in/jeffery-baker-15b767218/">LinkedIn</a><a href="https://www.youtube.com/@jlbrobotics">YouTube</a><a href="mailto:jbaker@teamaec.com">Email</a></dd></div>
+      </dl>
     </div>
-
-  </div>
-
+  </footer>
 </body>
 </html>
