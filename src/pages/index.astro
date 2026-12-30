@@ -55,6 +55,11 @@ import '../styles/home.css';
   <img src="/assets/img/ur-robot-1280.webp" width="1280" height="720" loading="lazy" alt="Universal Robots arm from one of the videos">
 </section>
 
+<section class="over guides" id="guides">
+  <div class="gtext"><h2>Guides you can put to work</h2><p>I write free, plain-language guides on automation. Two series so far: Robot Machine Tending and ROBOGUIDE V10. Download one and try it on your next cell.</p><a class="btn" href="/guides">Get the guides</a></div>
+  <div class="covers">{['rg-05', 'rg-01', 'mt-01'].map(g => <img src={`/assets/img/guides/${g}.webp`} width="640" height="519" loading="lazy" alt="">)}</div>
+</section>
+
 <section class="over resume" id="resume">
   <div class="rtext"><h2>Resume</h2><p>One page, current as of December 2026.</p><a class="btn" href="/Jeffery_Baker_Resume.pdf">Download the PDF</a></div>
   <img class="sheet" src="/assets/img/resume-page.webp" width="1632" height="2112" loading="lazy" alt="Jeffery Baker's one-page resume: Solutions Architect at Automation Engineering Company, then experience, skills and education">

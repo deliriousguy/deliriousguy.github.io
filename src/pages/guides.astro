@@ -1,0 +1,173 @@
+---
+import { statSync } from 'node:fs';
+import Layout from '../layouts/Layout.astro';
+import '../styles/inner.css';
+import { rate } from '../scripts/rate.js';
+
+// To add a guide: put the PDF in public/downloads, its cover in public/assets/img/guides, and one entry in this list.
+const series = [
+  {
+    id: 'machine-tending', name: 'Robot Machine Tending',
+    about: 'Plan a cell where a robot loads machines. All you need is a calculator.',
+    next: 'How a Robot and a Machine Talk to Each Other',
+    guides: [
+      { code: 'MT-01', file: 'MT-01_Machine-Tending-Rate-Math.pdf', title: 'Machine Tending Rate Math', pages: 14,
+        text: 'Work out, before anything is built, whether a robot cell can make enough parts.',
+        learn: 'Takt time, cycle time, OEE, finding the bottleneck' },
+      { code: 'MT-02', file: 'MT-02_Sizing-a-Robot-Gripper.pdf', title: 'Sizing a Robot Gripper', pages: 13,
+        text: 'Work out how hard a gripper must squeeze so the part never slips, and whether the robot can carry it all.',
+        learn: 'Grip force, friction, safety factors, payload' },
+    ],
+  },
+  {
+    id: 'roboguide', name: 'ROBOGUIDE V10',
+    about: 'Learn FANUC’s robot simulation software from the first click. Each guide builds on the practice cell from the one before. You need a PC with ROBOGUIDE V10 and a license.',
+    next: 'Parts That Move: Pick and Place on Screen',
+    guides: [
+      { code: 'RG-01', file: 'RG-01_Getting-Started-with-ROBOGUIDE-V10.pdf', title: 'Getting Started with ROBOGUIDE V10', pages: 20,
+        text: 'Your first hour: make a workcell, find your way around, move the robot and save your work.',
+        learn: 'The Robot Creation Wizard, the screen, the 3D view' },
+      { code: 'RG-02', file: 'RG-02_Building-a-Cell-Adding-and-Placing-Objects.pdf', title: 'Building a Cell: Adding and Placing Objects', pages: 12,
+        text: 'Put tables, a fence and a machine-sized box around the robot, and place them exactly.',
+        learn: 'Positions, simple shapes, planning a layout' },
+      { code: 'RG-03', file: 'RG-03_Bringing-In-CAD-Models.pdf', title: 'Bringing In CAD Models', pages: 11,
+        text: 'Replace the plain boxes with real 3D models, then check their size, position and color.',
+        learn: 'STEP and STL files, units, origins' },
+      { code: 'RG-04', file: 'RG-04_Grippers-and-Tool-Frames.pdf', title: 'Grippers and Tool Frames', pages: 14,
+        text: 'Tell the robot where its working point is, and set up a gripper of your own.',
+        learn: 'Tool center point, UTool, moving jaws' },
+      { code: 'RG-05', file: 'RG-05_Your-First-Robot-Program.pdf', title: 'Your First Robot Program', pages: 11,
+        text: 'Teach three points, run the program, read the cycle time, and make it faster by changing one number.',
+        learn: 'Joint and linear moves, the teach pendant, run time' },
+    ],
+  },
+];
+const size = file => (statSync(`public/downloads/${file}`).size / 1e6).toFixed(1) + ' MB';
+const start = rate(3, 400);
+---
+<Layout title="Learning guides | Jeffery Baker" description="Free automation learning guides by Jeffery Baker to download and use: robot machine tending rate math, gripper sizing and FANUC ROBOGUIDE V10, step by step." path="/guides">
+<div class="page-title">
+  <div class="wrap">
+    <h1>Learning guides</h1>
+    <p class="lead">Free guides on automation, written in plain language. Download one, work through it, and use it on your next cell.</p>
+    <div class="actions">
+      {series.map((s, i) => <a class:list={['button', i && 'quiet']} href={`#${s.id}`}>{s.name}</a>)}
+    </div>
+  </div>
+</div>
+
+{series.map((s, i) => <>
+  <section class="section" aria-labelledby={s.id}>
+    <div class="wrap series">
+      <div class="intro stack">
+        <p class="number">Series {i + 1}</p>
+        <h2 id={s.id}>{s.name}</h2>
+        <p>{s.about}</p>
+        <p class="next">Next in this series: {s.next}</p>
+      </div>
+      <ol class="guides">
+        {s.guides.map(g => <li>
+          <img src={`/assets/img/guides/${g.code.toLowerCase()}.webp`} width="640" height="519" loading="lazy" alt="">
+          <div>
+            <h3>{g.title}</h3>
+            <p>{g.text}</p>
+            <p class="learn"><strong>You will learn:</strong> {g.learn}</p>
+            <p class="get">
+              <a class="button blue" href={`/downloads/${g.file}`} download data-goatcounter-click={`download-${g.code}`} aria-label={`Download ${g.title}, PDF`}>Download the PDF</a>
+              <span>{g.code}, {g.pages} pages, {size(g.file)}</span>
+            </p>
+          </div>
+        </li>)}
+      </ol>
+    </div>
+  </section>
+  {i === 0 && <section class="section try" aria-labelledby="try">
+    <div class="wrap">
+      <h2 id="try">Can one robot keep up?</h2>
+      <p>This is the math from Machine Tending Rate Math. Add machines or shorten the cut, and watch where the robot runs out of time.</p>
+      <div class="controls">
+        <div><label for="machines">Machines: <output id="machines-now" for="machines">3</output></label><input id="machines" type="range" min="1" max="6" value="3" autocomplete="off"></div>
+        <div><label for="cut">Cutting time: <output id="cut-now" for="cut">400</output> seconds</label><input id="cut" type="range" min="100" max="800" step="20" value="400" autocomplete="off"></div>
+      </div>
+      <div class="result">
+        <p class="busy"><span id="busy">{start.busy}%</span> robot busy</p>
+        <p class="verdict" aria-live="polite"><span id="verdict">{start.verdict}</span> <span id="per-hour">{start.perHour} parts an hour at ideal speed.</span></p>
+      </div>
+      <div id="timeline" set:html={start.svg} />
+      <ul class="key">
+        <li class="k-cut">Machine cutting</li><li class="k-change">Changing the part</li><li class="k-away">Robot fetching the next part</li><li class="k-wait">Machine waiting</li>
+      </ul>
+      <p class="note">Each row is one machine and the last row is the robot, over 15 minutes. Made-up example times: the robot spends 45 seconds at the machine and 50 seconds away for each part.</p>
+    </div>
+  </section>}
+</>)}
+
+<section class="section" aria-labelledby="use">
+  <div class="wrap split">
+    <div class="stack">
+      <h2 id="use">Used one? Tell me how it went</h2>
+      <p>If a step was unclear, or there is a topic you want covered, send me a message. I also teach on video.</p>
+      <p class="get"><a class="button blue" href="/#contact">Send me a message</a> <a href="/videos">Watch the videos</a></p>
+    </div>
+    <p class="note">These are independent learning guides. They are not made or endorsed by FANUC, and they do not replace the manufacturer’s manuals, a risk assessment, or the standards that apply to a real machine. FANUC and ROBOGUIDE are names of their owner.</p>
+  </div>
+</section>
+
+<script>
+  import { rate } from '../scripts/rate.js';
+  const $ = id => document.getElementById(id);
+  const show = () => {
+    const r = rate(+$('machines').value, +$('cut').value);
+    $('machines-now').textContent = $('machines').value;
+    $('cut-now').textContent = $('cut').value;
+    $('busy').textContent = `${r.busy}%`;
+    $('verdict').textContent = r.verdict;
+    $('per-hour').textContent = `${r.perHour} parts an hour at ideal speed.`;
+    $('timeline').innerHTML = r.svg;
+  };
+  $('machines').oninput = $('cut').oninput = show;
+</script>
+</Layout>
+<style>
+  .number { font: 800 1.35rem/1 var(--display); color: var(--blue); }
+  .series h2 { font-size: clamp(2.25rem, 1.6rem + 2.6vw, 3.75rem); line-height: .95; margin-top: .5rem; }
+  .next, .note, .get span { font-size: var(--text-small); color: var(--muted); }
+  .series { display: grid; gap: var(--s5) var(--s6); }
+  .guides { padding: 0; list-style: none; }
+  .guides li { display: grid; gap: var(--s4); padding-block: var(--s5); border-top: 1px solid var(--line); }
+  .guides li:first-child { padding-top: 0; border-top: 0; }
+  .guides img { width: 100%; max-width: 24rem; border: 1px solid var(--line); }
+  .guides p { margin-top: var(--s2); }
+  .get { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2) var(--s4); }
+  .guides .get { margin-top: var(--s4); }
+
+  .try { background: var(--ink); color: var(--paper); }
+  .try h2 { color: inherit; font-size: clamp(2.25rem, 1.6rem + 2.6vw, 3.75rem); }
+  .try .note { color: var(--navy-text); margin-top: var(--s3); }
+  .try :focus-visible { outline-color: var(--yellow); }
+  .controls { display: grid; gap: var(--s4) var(--s6); margin-top: var(--s5); }
+  .controls output { font-variant-numeric: tabular-nums; }
+  input[type="range"] { height: 2.75rem; padding: 0; border: 0; background: none; accent-color: var(--yellow); cursor: pointer; }
+  .result { display: grid; gap: var(--s2) var(--s6); align-items: end; margin-block: var(--s4); }
+  .busy { font-weight: 600; }
+  .busy span { display: inline-block; min-width: 2.2em; font: 900 clamp(4.5rem, 3rem + 7vw, 9rem)/.85 var(--display); letter-spacing: -.04em; font-variant-numeric: tabular-nums; color: var(--yellow); }
+  .verdict { font-size: var(--text-lead); line-height: 1.35; min-height: 5.4em; }
+  /* Tall enough for six machines, so nothing below it moves when a row is added */
+  #timeline { height: 13rem; }
+  #timeline :global(svg) { display: block; width: 100%; height: 100%; }
+  :global(.cut) { fill: #5b9bdf; } :global(.change) { fill: var(--yellow); } :global(.away) { fill: #f4f6f5; } :global(.wait) { fill: #e5483a; }
+  .key { display: flex; flex-wrap: wrap; gap: var(--s1) var(--s4); margin-top: var(--s3); padding: 0; list-style: none; font-size: var(--text-small); }
+  .key li::before { content: ""; display: inline-block; width: .9em; height: .9em; margin-right: .5em; vertical-align: -.1em; background: var(--k); }
+  .k-cut { --k: #5b9bdf; } .k-change { --k: var(--yellow); } .k-away { --k: #f4f6f5; } .k-wait { --k: #e5483a; }
+
+  @media (min-width: 40rem) {
+    .guides li { grid-template-columns: 2fr 3fr; align-items: start; }
+    .controls { grid-template-columns: 1fr 1fr; }
+  }
+  @media (min-width: 56rem) {
+    .series { grid-template-columns: 5fr 9fr; }
+    .intro { position: sticky; top: 6rem; align-self: start; }
+    .result { grid-template-columns: auto 1fr; }
+    .verdict { min-height: 2.7em; }
+  }
+</style>

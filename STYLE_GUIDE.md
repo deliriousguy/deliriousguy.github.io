@@ -30,9 +30,11 @@ Yellow never carries small text. Text is ink on floor, steel or yellow, or white
 
 ## Signature element per page
 - Home: the FANUC M-20D/25 cell, with the palletizing program and the light curtain you can break.
+- Guides: the "Can one robot keep up?" calculator, using the math from guide MT-01 (`src/scripts/rate.js`).
 - Inner pages: a black title block, then plain sections. Real photos and whiteboards, never stock art.
 
 ## Rules
 - Facts come from the resume. Never show customer names or drawings.
 - Strip location data from every new photo before adding it.
+- Guide PDFs live in `public/downloads` under names without a revision, so links keep working when a guide is revised.
 - Each page needs a title, a description, alt text on every picture and labels on every form field.
