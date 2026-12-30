@@ -192,6 +192,8 @@ figcaption strong { display: block; color: var(--ink); }
 .balloon-2 { left: 32%; top: 65%; }
 .balloon-3 { left: 80%; top: 76%; }
 .balloon-4 { left: 93%; top: 46%; }
+.balloon-5 { left: 49%; top: 50%; }
+.balloon-7 { left: 33%; top: 77%; }
 .balloon-10 { left: 55%; top: 24%; }
 
 .parts { width: 100%; border-collapse: collapse; font-size: var(--text-small); line-height: 1.45; }
@@ -206,6 +208,8 @@ figcaption strong { display: block; color: var(--ink); }
 .split:has(.part-2:hover) .balloon-2,
 .split:has(.part-3:hover) .balloon-3,
 .split:has(.part-4:hover) .balloon-4,
+.split:has(.part-5:hover) .balloon-5,
+.split:has(.part-7:hover) .balloon-7,
 .split:has(.part-10:hover) .balloon-10 { background: var(--yellow); scale: 1.3; }
 
 /* Video list */
