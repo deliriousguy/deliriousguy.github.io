@@ -46,6 +46,10 @@ form{display:grid;gap:8px}label{font-weight:600}input,textarea{font:inherit;colo
 @keyframes nudge{50%{transform:translateY(5px)}}@media(prefers-reduced-motion:no-preference){.hint i{animation:nudge 1.4s ease-in-out infinite}}
 .cellrow{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px}#status{font-weight:600;display:flex;align-items:center;gap:10px}#status::before{content:"";flex:none;width:14px;height:14px;border-radius:50%;background:#16803c}#status.stop::before{background:#c81e10}#status.mute::before{background:#b97a00}
 .tp li{white-space:nowrap}.me{display:grid;gap:28px;align-content:start}.me img{width:min(100%,340px)}
+.guides{background:var(--blue);color:#fff;display:grid;gap:44px 6vw;padding:88px var(--g);align-items:center;overflow:clip}.guides :focus-visible{outline-color:#fff}.guides .btn:hover{background:#fff;color:var(--ink)}.gtext{display:grid;gap:20px;justify-items:start}.gtext p{max-width:44ch}
+/* Three guide covers fanned out like sheets on a desk */
+.covers{display:grid;padding-bottom:22%}.covers img{grid-area:1/1;width:66%;box-shadow:0 18px 44px #0009}.covers img:nth-child(1){translate:50% 32%;rotate:4deg}.covers img:nth-child(2){translate:24% 14%;rotate:1deg}.covers img:nth-child(3){rotate:-3deg}
+@media(min-width:900px){.guides{grid-template-columns:5fr 7fr}}
 .resume{background:var(--floor);display:grid;gap:44px 6vw;padding:88px var(--g);align-items:center}.rtext{display:grid;gap:20px;justify-items:start}
 .sheet{width:min(100%,620px);justify-self:center;box-shadow:0 24px 60px #15181c40,0 2px 6px #15181c30;rotate:-1.2deg}
 @media(min-width:900px){.resume{grid-template-columns:4fr 8fr}}
