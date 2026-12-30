@@ -1,39 +1,17 @@
-/* Shared styles for every page of jlb-robotics.me */
-
-@font-face {
-  font-family: "Barlow";
-  src: url("fonts/barlow-latin-400-normal.woff2") format("woff2");
-  font-weight: 400;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Barlow";
-  src: url("fonts/barlow-latin-600-normal.woff2") format("woff2");
-  font-weight: 600;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Barlow Condensed";
-  src: url("fonts/barlow-condensed-latin-600-normal.woff2") format("woff2");
-  font-weight: 600;
-  font-display: swap;
-}
-
+/* Projects, Experience, Videos and Training pages. Colors and type come from STYLE_GUIDE.md. */
 /* 1. SETTINGS: change a color or a space here and it changes everywhere */
 :root {
-  --ink: #14202e;
-  --muted: #4a5a6c;
-  --paper: #ffffff;
-  --tint: #eef3f9;
-  --line: #c3d0de;
-  --field-line: #6b7c8f;
-  --navy: #0b2a4e;
-  --navy-line: #4d6a8d;
-  --navy-text: #d5e1ef;
-  --blue: #14549f;
-  --yellow: #ffd21f;
+  --ink: #15181c;
+  --muted: #4a5258;
+  --paper: #f4f6f5;
+  --tint: #e6eae8;
+  --line: #cfd4d1;
+  --field-line: #5a6168;
+  --navy: #15181c;
+  --navy-line: #5a6168;
+  --navy-text: #e2e6e4;
+  --blue: #0057b8;
+  --yellow: #f5c400;
 
   --s1: 0.25rem;
   --s2: 0.5rem;
@@ -46,13 +24,13 @@
   --text-small: 1rem;
   --text-body: 1.125rem;
   --text-lead: clamp(1.25rem, 1.1rem + 0.7vw, 1.5rem);
-  --text-h3: 1.5rem;
-  --text-h2: clamp(2rem, 1.7rem + 1.3vw, 2.75rem);
-  --text-h1: clamp(3.25rem, 2.2rem + 5vw, 6rem);
+  --text-h3: 1.35rem;
+  --text-h2: clamp(1.75rem, 1.5rem + 1.2vw, 2.5rem);
+  --text-h1: clamp(2.5rem, 1.6rem + 4.4vw, 5.5rem);
 
-  --body: "Barlow", system-ui, sans-serif;
-  --display: "Barlow Condensed", "Barlow", system-ui, sans-serif;
-  --radius: 0.25rem;
+  --body: "Instrument Sans", system-ui, sans-serif;
+  --display: Archivo, system-ui, sans-serif;
+  --radius: 0;
 }
 
 /* 2. BASE */
@@ -317,3 +295,6 @@ textarea { min-height: 9rem; resize: vertical; }
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; }
 }
+
+main{padding-top:60px}
+h1,h2,h3{font-weight:800;letter-spacing:-.03em}h1{font-variation-settings:"wdth" 112}

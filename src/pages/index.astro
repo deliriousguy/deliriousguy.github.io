@@ -1,0 +1,75 @@
+---
+import Layout from '../layouts/Layout.astro';
+import '../styles/home.css';
+---
+<Layout title="Jeffery Baker | Solutions Architect, Industrial Robotics" description="Jeffery Baker is a Solutions Architect at Automation Engineering Company in the Houston area, designing robotic cells, end-of-arm tooling and plant layouts." path="/">
+<canvas id="stage" aria-hidden="true" slot="stage"></canvas>
+<button id="pause" type="button" hidden slot="stage">Pause motion</button>
+<section class="st hero" data-s="0">
+  <h1 class="name"><span>Jeffery</span> <span>Baker</span></h1>
+  <div class="panel">
+    <div class="lead"><p>Solutions Architect at Automation Engineering Company. I design robotic cells for manufacturers, from the first concept to the robot program.</p></div>
+    <p class="hint"><span class="wide">Click a box or the speaker</span><span>Scroll to see more <i aria-hidden="true">↓</i></span></p>
+    <nav class="keys" aria-label="Shortcuts"><a data-box="0" href="#speaker">Projects</a><a data-box="1" href="#videos">Videos</a><a data-box="2" href="#training">Training</a></nav>
+  </div>
+</section>
+
+<section class="st tooling" data-s="1" id="tooling"><div class="panel"><div class="text">
+  <h2>Tooling that fits the part</h2>
+  <p>A robot is only as useful as what it holds. I design jaws, fingers and fixtures in SolidWorks, from the 2D specification to the full 3D assembly.</p>
+  <figure><img src="/assets/img/solidworks-eoat-1280.webp" width="1280" height="624" loading="lazy" alt="Three-jaw chuck tooling modeled in SolidWorks on one monitor, with a jaw sketch on the other"><figcaption>Custom three-jaw tooling in SolidWorks</figcaption></figure>
+</div></div></section>
+
+<section class="st speaker" data-s="2" id="speaker"><div class="panel"><div class="text">
+  <h2>A speaker I built from scratch</h2>
+  <p>An ESP32 Bluetooth speaker with two 20 W drivers and a 12.6 V battery. I designed the enclosure in SolidWorks, 3D printed it and soldered the circuit inside. The robot is holding my actual CAD model.</p>
+  <dl class="facts"><div><dt>Design</dt><dd>2 days</dd></div><div><dt>Print</dt><dd>3 days</dd></div><div><dt>Drivers</dt><dd>2 × 20 W</dd></div></dl>
+  <button class="btn" id="apart" type="button" hidden>Take it apart</button>
+  <figure><img src="/assets/img/speaker-inside-1280.webp" width="1280" height="880" loading="lazy" alt="Inside of the speaker: two drivers, circuit boards and wiring in a black 3D printed enclosure"><figcaption>What is behind the grille</figcaption></figure>
+</div></div></section>
+
+<section class="st training" data-s="3" id="training"><div class="panel"><div class="text">
+  <h2>Pick and place, running live</h2>
+  <p>I took HandlingTool Operation and Programming at FANUC America in Houston in October 2026. This cell stacks boxes in an interlocked pattern, swaps full pallets, and stops the moment someone reaches in.</p>
+  <ol class="tp" id="tp"><li>LBL[1]</li><li>WAIT DI[1]=ON</li><li>CALL PICK_BOX</li><li>CALL PLACE_BOX</li><li>R[1]=R[1]+1</li><li>IF R[1]=10,CALL NEW_PALLET</li><li>JMP LBL[1]</li></ol>
+  <p class="count"><output id="count">0</output> <span>boxes stacked since you got here</span></p>
+  <div class="cellrow"><button class="btn" id="trip" type="button">Break the light curtain</button><p id="status">Running</p></div>
+</div></div></section>
+
+<section class="over work" id="work">
+  <div class="weld"><h2>I welded before I designed</h2></div>
+  <div class="cols">
+    <div class="me"><img src="/assets/img/jeffery-baker-800.webp" width="800" height="1000" loading="lazy" alt="Jeffery Baker in an Automation Engineering Company polo shirt">
+    <p class="big">I came into architecture through hands-on fabrication and field service, so I design with the realities of the shop floor in mind.</p></div>
+    <ol class="jobs">
+      <li><b>Solutions Architect</b><span>Automation Engineering Company</span><span>Current role</span></li>
+      <li><b>Welder</b><span>Communications and Power Industries</span><span>2023 to 2025</span></li>
+      <li><b>General Technician I</b><span>Texas Department of Transportation</span><span>2022 to 2023</span></li>
+      <li><b>A.A.S. in Robotics - Automated Manufacturing</b><span>Lone Star College North Harris</span><span>December 11, 2026</span></li>
+    </ol>
+  </div>
+</section>
+
+<section class="over vids" id="videos">
+  <div class="vtext"><h2>I teach it on YouTube</h2><p>Jeffery’s Knowledge has 14 videos on robots, PLCs and sensors.</p><a class="btn" href="/videos">See all 14 videos</a></div>
+  <img src="/assets/img/ur-robot-1280.webp" width="1280" height="720" loading="lazy" alt="Universal Robots arm from one of the videos">
+</section>
+
+<section class="over resume" id="resume">
+  <div class="rtext"><h2>Resume</h2><p>One page, current as of December 2026.</p><a class="btn" href="/Jeffery_Baker_Resume.pdf">Download the PDF</a></div>
+  <img class="sheet" src="/assets/img/resume-page.webp" width="1632" height="2112" loading="lazy" alt="Jeffery Baker's one-page resume: Solutions Architect at Automation Engineering Company, then experience, skills and education">
+</section>
+
+<section class="over contact" id="contact">
+  <div><h2>Have a process you want to automate?</h2>
+    <p class="ways"><a href="mailto:jbaker@teamaec.com">jbaker@teamaec.com</a><br><a href="tel:+18643954268">(864) 395-4268</a></p></div>
+  <form action="https://formspree.io/f/mpqjeoyw" method="POST"><label for="em">Your email</label><input id="em" name="email" type="email" autocomplete="email" required>
+    <label for="msg">Your message</label><textarea id="msg" name="message" rows="5" required></textarea>
+    <div class="trap"><label for="trap">Leave this empty</label><input type="text" id="trap" name="_gotcha" tabindex="-1" autocomplete="off"></div>
+    <button type="submit">Send message</button></form>
+</section>
+<script>
+  // The 3D scene loads after the page is readable, and the page works without it
+  import '../scripts/cell.js';
+</script>
+</Layout>

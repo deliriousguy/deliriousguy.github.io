@@ -1,54 +1,9 @@
 ---
-layout: null
+import Layout from '../layouts/Layout.astro';
+import '../styles/inner.css';
 ---
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Videos | Jeffery Baker</title>
-  <meta name="description" content="Video tutorials by Jeffery Baker on Universal Robots and FANUC robots, Studio 5000 and Horner PLCs, IO-Link sensors and fluid power.">
-  <link rel="canonical" href="https://jlb-robotics.me/videos">
-
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Jeffery Baker">
-  <meta property="og:title" content="Videos | Jeffery Baker">
-  <meta property="og:description" content="Video tutorials by Jeffery Baker on Universal Robots and FANUC robots, Studio 5000 and Horner PLCs, IO-Link sensors and fluid power.">
-  <meta property="og:url" content="https://jlb-robotics.me/videos">
-  <meta property="og:image" content="https://jlb-robotics.me/assets/img/share.jpg">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Jeffery Baker, Solutions Architect, beside a yellow FANUC robot arm">
-  <meta name="twitter:card" content="summary_large_image">
-
-  <link rel="icon" href="/favicon.ico?v=3">
-  <link rel="preload" href="/assets/fonts/barlow-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/assets/fonts/barlow-condensed-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/site.css">
-
-  <script data-goatcounter="https://jeffery-baker.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
-</head>
-<body>
-  <a class="skip-link" href="#main">Skip to content</a>
-
-  <header class="site-header">
-    <div class="wrap">
-      <a class="brand" href="./">Jeffery Baker</a>
-      <nav class="site-nav" aria-label="Main">
-        <ul>
-          <li><a href="./">Home</a></li>
-          <li><a href="projects">Projects</a></li>
-          <li><a href="experience">Experience</a></li>
-          <li><a href="videos" aria-current="page">Videos</a></li>
-          <li><a href="extra">Training</a></li>
-          <li><a href="Jeffery_Baker_Resume.pdf">Resume (PDF)</a></li>
-        </ul>
-      </nav>
-    </div>
-  </header>
-
-  <main id="main">
-    <div class="page-title">
+<Layout title="Videos | Jeffery Baker" description="Video tutorials by Jeffery Baker on Universal Robots and FANUC robots, Studio 5000 and Horner PLCs, IO-Link sensors and fluid power." path="/videos">
+<div class="page-title">
       <div class="wrap">
         <h1>Videos</h1>
         <p class="lead">Tutorials on robots, PLCs and sensors from my YouTube channel, Jeffery’s Knowledge</p>
@@ -61,8 +16,8 @@ layout: null
     <section class="section" aria-labelledby="ur">
       <div class="wrap split">
         <figure>
-          <img src="assets/img/ur-robot-640.webp"
-               srcset="assets/img/ur-robot-640.webp 640w, assets/img/ur-robot-1280.webp 1280w"
+          <img src="/assets/img/ur-robot-640.webp"
+               srcset="/assets/img/ur-robot-640.webp 640w, /assets/img/ur-robot-1280.webp 1280w"
                sizes="(min-width: 56rem) 34rem, 90vw"
                width="1280" height="720" loading="lazy"
                alt="Universal Robots arm with a gripper mounted on a table beside its teach pendant and two blocks">
@@ -124,20 +79,4 @@ layout: null
         </div>
       </div>
     </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="wrap">
-      <dl class="title-block">
-        <div><dt>Name</dt><dd>Jeffery Baker</dd></div>
-        <div><dt>Title</dt><dd>Solutions Architect</dd></div>
-        <div><dt>Sheet</dt><dd>4 of 5</dd></div>
-        <div><dt>Page</dt><dd>Videos</dd></div>
-        <div class="wide"><dt>Location</dt><dd>Houston area, Texas</dd></div>
-        <div class="wide"><dt>Last revised</dt><dd><time datetime="2026-12">December 2026</time></dd></div>
-        <div class="wide full"><dt>Elsewhere</dt><dd><a href="https://www.linkedin.com/in/jeffery-baker-15b767218/">LinkedIn</a><a href="https://www.youtube.com/@jlbrobotics">YouTube</a><a href="mailto:jbaker@teamaec.com">Email</a></dd></div>
-      </dl>
-    </div>
-  </footer>
-</body>
-</html>
+</Layout>

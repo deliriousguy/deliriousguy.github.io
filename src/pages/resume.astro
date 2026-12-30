@@ -1,0 +1,21 @@
+---
+import Layout from '../layouts/Layout.astro';
+import '../styles/inner.css';
+---
+<Layout title="Resume | Jeffery Baker" description="One-page resume of Jeffery Baker, Solutions Architect at Automation Engineering Company: robotic cell design, FANUC programming and SolidWorks tooling." path="/resume">
+  <div class="page-title">
+    <div class="wrap">
+      <h1>Resume</h1>
+      <p class="lead">One page, current as of December 2026</p>
+    </div>
+  </div>
+  <section class="section" aria-label="Resume">
+    <div class="wrap stack">
+      <p><a class="button blue" href="/Jeffery_Baker_Resume.pdf">Download the PDF</a></p>
+      <a href="/Jeffery_Baker_Resume.pdf"><img class="sheet" src="/assets/img/resume-page.webp" width="1632" height="2112" alt="Jeffery Baker's one-page resume: Solutions Architect at Automation Engineering Company, then experience, skills and education. The PDF has the full text."></a>
+    </div>
+  </section>
+</Layout>
+<style>
+  .sheet { width: min(100%, 51rem); box-shadow: 0 24px 60px #15181c40, 0 2px 6px #15181c30; }
+</style>
