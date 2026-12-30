@@ -1,0 +1,105 @@
+/* The animated robot cell on the home page. No JavaScript.
+
+   The keyframes only say where the tool goes, like position registers in a
+   robot program. The arm's joint angles are solved from that position with
+   CSS math (inverse kinematics for two links), so changing a position below
+   moves the whole arm correctly. */
+
+/* Registered numbers can be animated smoothly */
+@property --reach { syntax: "<number>"; inherits: true; initial-value: 190; } /* tool distance from the base */
+@property --pick  { syntax: "<number>"; inherits: true; initial-value: 0; }   /* 1 = down at the conveyor */
+@property --place { syntax: "<number>"; inherits: true; initial-value: 0; }   /* 1 = down at the pallet */
+@property --held  { syntax: "<number>"; inherits: true; initial-value: 0; }   /* 1 = box in the gripper */
+@property --done  { syntax: "<number>"; inherits: true; initial-value: 0; }   /* 1 = box released */
+@property --feed  { syntax: "<number>"; inherits: true; initial-value: 1; }   /* 1 = next box still arriving */
+@property --count { syntax: "<number>"; inherits: true; initial-value: 0; }   /* boxes stacked in earlier cycles */
+
+.cell { margin: 0; padding: var(--s4) 1.25rem var(--s5); }
+
+.cell-scene {
+  --cycle: 5s;
+  --link: 230;
+  display: block;
+  width: 100%;
+  height: auto;
+  animation:
+    cell-cycle var(--cycle) linear infinite,
+    cell-count calc(3 * var(--cycle)) step-end infinite;
+}
+
+/* One pick and place cycle */
+@keyframes cell-cycle {
+  0%         { --reach: 190; --pick: 0; --place: 0; --held: 0; --done: 0; --feed: 1; animation-timing-function: ease-in-out; }
+  26%        { --reach: 400; --pick: 0; --feed: 0; animation-timing-function: ease-in-out; }
+  36%        { --reach: 400; --pick: 1; --held: 0; }
+  40%        { --held: 0; }
+  40.01%     { --held: 1; }
+  43%        { --reach: 400; --pick: 1; animation-timing-function: ease-in-out; }
+  52%        { --reach: 400; --pick: 0; --place: 0; animation-timing-function: ease-in-out; }
+  75%        { --reach: 190; --place: 0; animation-timing-function: ease-in-out; }
+  85%        { --reach: 190; --place: 1; }
+  88%        { --held: 1; --done: 0; }
+  88.01%     { --held: 0; --done: 1; }
+  91%        { --place: 1; animation-timing-function: ease-in-out; }
+  100%       { --reach: 190; --pick: 0; --place: 0; --held: 0; --done: 1; --feed: 0; }
+}
+
+@keyframes cell-count {
+  0%      { --count: 0; }
+  33.333% { --count: 1; }
+  66.667% { --count: 2; }
+}
+
+/* Inverse kinematics: from tool position (--reach, --height) to joint angles */
+.arm {
+  --height: calc(70 - 82 * var(--pick) - (162 - 44 * var(--count)) * var(--place));
+  --distance: hypot(var(--reach), var(--height));
+  --shoulder: calc(atan2(var(--height), var(--reach)) + acos(var(--distance) / (2 * var(--link))));
+  --elbow: calc(2 * acos(var(--distance) / (2 * var(--link))));
+}
+.arm-lower { transform: translate(110px, 250px) rotate(calc(-1 * var(--shoulder))); }
+.arm-upper { transform: translate(230px, 0) rotate(var(--elbow)); }
+.arm-wrist { transform: translate(230px, 0) rotate(calc(var(--shoulder) - var(--elbow))); }
+
+.box-held { opacity: var(--held); }
+.box-next { opacity: calc(1 - var(--held) - var(--done)); transform: translateX(calc(150px * var(--feed))); }
+.box-1 { opacity: calc(var(--count) + var(--done)); }
+.box-2 { opacity: calc(var(--count) + var(--done) - 1); }
+.box-3 { opacity: calc(var(--count) + var(--done) - 2); }
+.jaw-left  { transform: translateX(calc(4px * var(--held))); }
+.jaw-right { transform: translateX(calc(-4px * var(--held))); }
+
+/* Drawing style */
+.cell-scene text { fill: var(--navy-text); font: 600 18px var(--display); }
+.line { fill: none; stroke: var(--navy-line); stroke-width: 2; }
+.steel { fill: var(--navy); stroke: var(--navy-text); stroke-width: 2; }
+.robot { fill: var(--yellow); stroke: var(--navy); stroke-width: 2; }
+.joint { fill: var(--navy); stroke: var(--yellow); stroke-width: 5; }
+.box { fill: #d5e1ef; stroke: var(--navy); stroke-width: 2; }
+
+/* The program, with the running line marked */
+.program { margin: 0; padding: 0; list-style: none; border: 1px solid var(--navy-line); font: 400 1rem / 1.4 ui-monospace, Consolas, monospace; }
+.program li { padding: var(--s1) var(--s3); color: var(--navy-text); }
+.program .pick  { animation: run-pick 5s step-end infinite; }
+.program .place { animation: run-place 5s step-end infinite; }
+.program .next  { animation: run-next 5s step-end infinite; }
+@keyframes run-pick  { 0%  { background: var(--yellow); color: var(--ink); } 52% { background: none; color: var(--navy-text); } }
+@keyframes run-place { 52% { background: var(--yellow); color: var(--ink); } 91% { background: none; color: var(--navy-text); } }
+@keyframes run-next  { 91% { background: var(--yellow); color: var(--ink); } }
+
+.cell figcaption { color: var(--navy-text); }
+.pause { display: flex; align-items: center; gap: var(--s2); width: max-content; margin-top: var(--s3); font-size: var(--text-small); }
+.pause input { width: 1.5rem; height: 1.5rem; margin: 0; accent-color: var(--yellow); }
+.cell:has(.pause input:checked) :is(.cell-scene, .program li) { animation-play-state: paused; }
+
+@media (min-width: 56rem) {
+  .cell { align-self: center; padding-inline: 0 max(1.25rem, (100vw - 72rem) / 2); }
+}
+
+/* Reduced motion: a still picture of the arm holding the third box */
+@media (prefers-reduced-motion: reduce) {
+  .cell-scene { animation: none; --reach: 300; --held: 1; --count: 2; --feed: 0; }
+  .program :is(.pick, .place, .next) { animation: none; }
+  .program .place { background: var(--yellow); color: var(--ink); }
+  .pause { display: none; }
+}

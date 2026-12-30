@@ -22,8 +22,10 @@ layout: null
   <meta name="twitter:card" content="summary_large_image">
 
   <link rel="icon" href="/favicon.ico?v=3">
+  <link rel="preload" href="/assets/fonts/barlow-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/barlow-condensed-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/site.css">
+  <link rel="stylesheet" href="/assets/cell.css">
 
   <script type="application/ld+json">
   {
@@ -88,13 +90,52 @@ layout: null
           <a class="button quiet" href="#contact">Contact me</a>
         </div>
       </div>
-      <figure class="hero-photo">
-        <img src="assets/img/fanuc-m20ib-640.webp"
-             srcset="assets/img/fanuc-m20ib-640.webp 640w, assets/img/fanuc-m20ib-1200.webp 1200w"
-             sizes="(min-width: 56rem) 50vw, 100vw"
-             width="1200" height="1267" fetchpriority="high"
-             alt="Yellow FANUC M-20iB/25 robot arm holding a gripper inside a fenced training cell">
-        <figcaption>FANUC M-20iB/25, programmed in training at FANUC America, Houston</figcaption>
+      <figure class="cell">
+        <svg class="cell-scene" viewBox="0 -14 640 514" role="img" aria-label="Line drawing of a yellow robot arm moving boxes from a conveyor to a pallet">
+          <path class="line" d="M10 470H630"/>
+
+          <!-- Pallet and stacked boxes -->
+          <path class="steel" d="M240 440h120v10H240zM248 450h14v20h-14zM293 450h14v20h-14zM338 450h14v20h-14z"/>
+          <rect class="box box-1" x="272" y="396" width="56" height="44"/>
+          <rect class="box box-2" x="272" y="352" width="56" height="44"/>
+          <rect class="box box-3" x="272" y="308" width="56" height="44"/>
+
+          <!-- Conveyor -->
+          <rect class="box box-next" x="482" y="316" width="56" height="44"/>
+          <path class="steel" d="M450 360h180v22H450zM470 382h12v88h-12zM600 382h12v88h-12z"/>
+          <path class="line" d="M462 371h156"/>
+          <text x="300" y="492" text-anchor="middle">PLACE_BOX</text>
+          <text x="540" y="492" text-anchor="middle">PICK_BOX</text>
+
+          <!-- Robot: each group turns inside the one before it -->
+          <path class="steel" d="M50 456h120v14H50z"/>
+          <path class="robot" d="M66 456l14-206h60l14 206z"/>
+          <g class="arm">
+            <g class="arm-lower">
+              <g class="arm-upper">
+                <g class="arm-wrist">
+                  <rect class="box box-held" x="-28" y="54" width="56" height="44"/>
+                  <path class="steel" d="M-9 0h18v36H-9zM-40 36h80v10h-80z"/>
+                  <path class="steel jaw-left" d="M-42 46h8v30h-8z"/>
+                  <path class="steel jaw-right" d="M34 46h8v30h-8z"/>
+                </g>
+                <path class="robot" d="M0-24L230-14a14 14 0 0 1 0 28L0 24a24 24 0 0 1 0-48z"/>
+                <circle class="joint" cx="230" cy="0" r="9"/>
+              </g>
+              <path class="robot" d="M0-32L230-24a24 24 0 0 1 0 48L0 32a32 32 0 0 1 0-64z"/>
+              <circle class="joint" cx="230" cy="0" r="14"/>
+            </g>
+            <circle class="joint" cx="110" cy="250" r="19"/>
+          </g>
+        </svg>
+        <ol class="program" aria-label="Robot program">
+          <li>LBL[1]</li>
+          <li class="pick">CALL PICK_BOX</li>
+          <li class="place">CALL PLACE_BOX</li>
+          <li class="next">R[1]=R[1]+1, JMP LBL[1]</li>
+        </ol>
+        <label class="pause"><input type="checkbox"> Pause the robot</label>
+        <figcaption>Based on the pick and place routine from my <a href="extra">FANUC course</a>. The stylesheet works out the joint angles, with no JavaScript.</figcaption>
       </figure>
     </section>
 
@@ -143,24 +184,36 @@ layout: null
     <section class="section" aria-labelledby="highlights">
       <div class="wrap">
         <h2 id="highlights">Recent highlights</h2>
-        <div class="split photo-wide">
-          <figure>
+        <div class="cards even">
+          <article>
             <img src="assets/img/solidworks-eoat-640.webp"
                  srcset="assets/img/solidworks-eoat-640.webp 640w, assets/img/solidworks-eoat-1280.webp 1280w"
-                 sizes="(min-width: 56rem) 41rem, 90vw"
+                 sizes="(min-width: 56rem) 34rem, 90vw"
                  width="1280" height="624" loading="lazy"
                  alt="Two monitors showing a yellow three-jaw gripper assembly and a jaw sketch in SolidWorks, with the gripper drawing open on a laptop in front">
-            <figcaption><strong>Custom jaw design in SolidWorks</strong> Three-jaw tooling and fixture fingers, taken from the 2D specification to a full 3D assembly</figcaption>
-          </figure>
-          <div class="stack">
-            <h3>Graduated from Lone Star College</h3>
-            <p>A.A.S. in <a href="https://www.lonestar.edu/programs-of-study/Engineering-Technician-AAS-Automated-Manufacturing-Technician.htm">Robotics - Automated Manufacturing</a>, <time datetime="2026-12-11">December 11, 2026</time></p>
-            <h3>FANUC programming course</h3>
-            <p>Four days of <a href="extra">HandlingTool Operation and Programming</a> at FANUC America in Houston, October 2026</p>
-            <h3>Automate and IMTS</h3>
-            <p>Attended both shows in 2026</p>
-          </div>
+            <h3>Custom jaw design in SolidWorks</h3>
+            <p>Three-jaw tooling and fixture fingers, taken from the 2D specification to a full 3D assembly</p>
+          </article>
+          <article>
+            <img src="assets/img/fanuc-m20ib-640.webp"
+                 srcset="assets/img/fanuc-m20ib-640.webp 640w, assets/img/fanuc-m20ib-1200.webp 1200w"
+                 sizes="(min-width: 56rem) 34rem, 90vw"
+                 width="1200" height="1267" loading="lazy"
+                 alt="Yellow FANUC M-20iB/25 robot arm holding a gripper inside a fenced training cell">
+            <h3><a href="extra">FANUC programming course</a></h3>
+            <p>Four days of HandlingTool Operation and Programming at FANUC America in Houston, October 2026</p>
+          </article>
         </div>
+        <dl class="rows after-cards">
+          <div>
+            <dt>Graduated</dt>
+            <dd>A.A.S. in <a href="https://www.lonestar.edu/programs-of-study/Engineering-Technician-AAS-Automated-Manufacturing-Technician.htm">Robotics - Automated Manufacturing</a>, Lone Star College North Harris, <time datetime="2026-12-11">December 11, 2026</time></dd>
+          </div>
+          <div>
+            <dt>Trade shows</dt>
+            <dd>Automate 2026 and IMTS 2026</dd>
+          </div>
+        </dl>
       </div>
     </section>
 
@@ -196,7 +249,7 @@ layout: null
           <dl class="rows">
             <div><dt>Company</dt><dd><a href="https://www.teamaec.com">Automation Engineering Company (AEC)</a></dd></div>
             <div><dt>Work email</dt><dd><a href="mailto:jbaker@teamaec.com">jbaker@teamaec.com</a></dd></div>
-            <div><dt>Work phone</dt><dd><a href="tel:+18646798024">(864) 679-8024</a></dd></div>
+            <div><dt>Work phone</dt><dd><a href="tel:+18643954268">(864) 395-4268</a></dd></div>
             <div><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/jeffery-baker-15b767218/">Jeffery L Baker</a></dd></div>
           </dl>
         </div>
