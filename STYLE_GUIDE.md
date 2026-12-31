@@ -25,6 +25,7 @@ Yellow never carries small text. Text is ink on floor, steel or yellow, or white
 
 ## Motion
 - The robot is the one moving thing. It follows the pointer, lifts what you click and changes job as you scroll.
+- On the first screen the fingertips stay right under the cursor, and wait with open jaws above anything you can pick. Programmed moves ramp up and down smoothly, all axes together, and round the corners between moves. The math is in `src/scripts/motion.js`, with a test beside it.
 - Everything else only changes color on hover.
 - Every motion has a still version for people who turn motion off, and a Pause button.
 

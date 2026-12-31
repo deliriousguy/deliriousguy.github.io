@@ -2,6 +2,7 @@ import * as T from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
+import {solve, follow, ease, moveTime, SHOULDER, A1, L1, L2, WRIST} from './motion.js';
 
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const canvas = $('#stage'), calm = matchMedia('(prefers-reduced-motion: reduce)');
@@ -42,7 +43,7 @@ const rod = (r, h, axis = 'z') => { const g = new T.CylinderGeometry(r, r, h, 40
 const wire = (pts, r, m, p) => solid(new T.TubeGeometry(new T.CatmullRomCurve3(pts.map(a => V(...a))), 40, r, 10), m, p);
 
 // ---------- Robot: FANUC's published joint offsets ----------
-const J = {}, SHOULDER = .425, A1 = .075, L1 = .84, L2 = Math.hypot(.215, .89), DELTA = Math.atan2(.215, .89), TOOL = .235, WRIST = .09 + TOOL;
+const J = {};
 let parent = scene;
 for (const [n, x, z] of [['base', 0, 0], ['j1', 0, SHOULDER], ['j2', A1, 0], ['j3', 0, L1], ['j4', 0, .215], ['j5', .89, 0], ['j6', 0, 0]]) { const g = J[n] = new T.Group(); g.position.set(x, 0, z); parent.add(g); parent = g; }
 
@@ -57,13 +58,9 @@ wire([[.112, .02, -.085], [.125, .05, -.05], [.09, .06, .005], [.02, .056, .03]]
 const jaws = [-1, 1].map(s => { const g = new T.Group(); tool.add(g); solid(box(.05, .024, .024), M.alu, g, 0, s * .012, -.14); solid(box(.034, .014, .1, .003), M.alu, g, 0, s * .007, -.19); solid(box(.03, .004, .04, .0015), M.rubber, g, 0, -s * .0015, -.215); return g; });
 const setJaws = w => jaws.forEach((g, i) => g.position.y = (i * 2 - 1) * (w / 2 + .003));
 
-const tip = {a: -.15, r: 1.35, z: 1.05}, vel = {a: 0, r: 0, z: 0}, goal = {a: -.15, r: 1.35, z: 1.05}; let yaw = 0, yawGoal = 0, jaw = .1, jawGoal = .1;
+const tip = {a: -.15, r: 1.35, z: 1.05}, vel = {a: 0, r: 0, z: 0}, goal = {a: -.15, r: 1.35, z: 1.05}; let yaw = 0, yawGoal = 0, jaw = .1, jawGoal = .1, lean = 0, free = false, tracking = false, chase = 0; // free: following the visitor, so the tool may lean
 const tipXYZ = () => V(tip.r * Math.cos(tip.a), tip.r * Math.sin(tip.a), tip.z);
-const pose = () => { // Inverse kinematics: gripper position in, six joint angles out
-  const r = tip.r - A1, z = tip.z + WRIST - SHOULDER, d = clamp(Math.hypot(r, z), .35, L1 + L2 - .004), up = Math.atan2(z, r);
-  const arm = up + Math.acos(clamp((L1 * L1 + d * d - L2 * L2) / (2 * L1 * d), -1, 1)), ex = r - L1 * Math.cos(arm), ez = z - L1 * Math.sin(arm), pitch = DELTA - Math.atan2(ez, ex), j2 = Math.PI / 2 - arm;
-  J.j1.rotation.z = tip.a; J.j2.rotation.y = j2; J.j3.rotation.y = pitch - j2; J.j5.rotation.y = Math.PI / 2 - pitch; J.j6.rotation.x = -(yaw - tip.a); setJaws(jaw);
-};
+const pose = () => { const q = solve(tip, yaw, lean); J.j1.rotation.z = q.j1; J.j2.rotation.y = q.j2; J.j3.rotation.y = q.j3; J.j5.rotation.y = q.j5; J.j6.rotation.x = q.j6; setJaws(jaw); };
 
 // ---------- Things to pick up ----------
 const cardboard = word => { const c = document.createElement('canvas'); c.width = 512; c.height = 340; const g = c.getContext('2d'); g.fillStyle = '#b98a57'; g.fillRect(0, 0, 512, 340);
@@ -124,11 +121,18 @@ const LAYER = [[.2, -.1, 1], [0, -.1, 1], [-.2, -.1, 1], [.15, .15, 0], [-.15, .
 const slot = i => { const [x, y, turn] = LAYER[i % 5], up = i / 5 | 0; return {p: V(x, up ? -y : y, PAL.z + up * BH), yaw: turn * Math.PI / 2}; };
 
 // ---------- What the robot does: small programs that yield once per frame ----------
-let want = 0, job = -1, held = null, hold = V(0, 0, 0), heldYaw = 0, now = 0, pointer = null, lit = -1;
+let want = 0, job = -1, held = null, hold = V(0, 0, 0), heldYaw = 0, now = 0, mouse = null, lit = -1;
 const light = i => { if (i !== lit) { lit = i; $$('#tp li').forEach((l, k) => l.classList.toggle('on', k === i)); } };
-const aim = (p, y, j) => { goal.a = Math.atan2(p.y, p.x); goal.r = Math.hypot(p.x, p.y); goal.z = p.z; if (y != null) yawGoal = y; if (j != null) jawGoal = j; };
-const near = t => Math.abs(tip.a - goal.a) * tip.r < t && Math.abs(tip.r - goal.r) < t && Math.abs(tip.z - goal.z) < t && Math.abs(yaw - yawGoal) < .03;
-function* go(p, y, j, t = .012) { do { aim(p, y, j); yield; } while (!near(t)); }
+// goal is where the fingertip should be right now. aim() sets it directly; go() glides it there. Moves may overlap, which rounds the corners between them.
+const to = {a: tip.a, r: tip.r, z: tip.z, yaw: 0}, moves = [];
+const target = (p, y) => ({a: Math.atan2(p.y, p.x), r: Math.hypot(p.x, p.y), z: p.z, yaw: y ?? to.yaw});
+const flow = () => { while (moves[0] && now >= moves[0].t0 + moves[0].time) moves.shift(); const g = {...to}; for (const m of moves) { const left = 1 - ease((now - m.t0) / m.time); for (const k in g) g[k] -= m.d[k] * left; } goal.a = g.a; goal.r = g.r; goal.z = g.z; yawGoal = g.yaw; };
+// A far jump in aim() starts gently (chase = 0), except while already on the cursor.
+const aim = (p, y, j, tight) => { const n = target(p, y); if (!tight && Math.hypot((n.a - to.a) * n.r, n.r - to.r, n.z - to.z) > .1) chase = 0; moves.length = 0; Object.assign(to, n); if (j != null) jawGoal = j; };
+const near = t => Math.abs(tip.a - to.a) * tip.r < t && Math.abs(tip.r - to.r) < t && Math.abs(tip.z - to.z) < t && Math.abs(yaw - to.yaw) < .03 && lean < .02;
+function* go(p, y, j, t = .005) { free = false; const n = target(p, y), d = {}; for (const k in n) d[k] = n[k] - to[k]; Object.assign(to, n); if (j != null) jawGoal = j;
+  const dist = Math.hypot(d.a * n.r, d.r, d.z), time = Math.max(.12, moveTime(dist, 2.8, 14), moveTime(Math.abs(d.yaw), 5, 30)), t0 = now; moves.push({d, t0, time});
+  do yield; while (t > .02 ? dist * (1 - ease((now - t0) / time)) > t : now < t0 + time || !near(t)); }
 function* wait(s) { const end = now + s; while (now < end) yield; }
 const above = (p, h) => V(p.x, p.y, p.z + h);
 function* take(o, p, y, open, shut, lift) { yield* go(above(p, lift), y, open, .05); yield* go(p, y, open); jawGoal = shut; yield* wait(.22); const t = tipXYZ(); held = o; hold.copy(o.position).sub(t); heldYaw = o.rotation.z - yaw; yield* go(above(p, lift), y, shut, .06); }
@@ -139,24 +143,33 @@ function* swap() { mute = true; signal(); yield* go(V(.95, .55, 1.15), 0, BD + .
     if (dir > 0) onPallet.splice(0).forEach(b => { pal.remove(b); b.visible = false; pool.push(b); }); }
   pal.position.x = PAL.x; mute = false; signal(); }
 function* brain() { for (;;) {
-  if (want === 0) { light(-1);
+  if (want === 0) { light(-1); free = job < 0;
     if (job >= 0) { const i = job, k = picks[i]; yield* take(k.o, k.p, k.yaw, k.open, k.shut, k.lift); const end = now + .55;
       while (want === 0 && (job === i || now < end)) { aim(above(k.p, .3), k.yaw + .25 * Math.sin(now * 1.4)); if (nav && now > end) { nav = false; job = -1; visit(k.to); } yield; } yield* put(k.p, k.yaw, k.open, k.lift); }
-    else if (pointer) { aim(pointer, 0, .07); yield; }
+    else if (mouse) { const k = picks[hot]; if (k) aim(above(k.p, .16), k.yaw, k.open, tracking); else aim(under(mouse), 0, .07, tracking); tracking = true; yield; } // over a box: wait above it with the jaws open
     else { aim(V(1.28 + .12 * Math.sin(now * .5), -.25 + .4 * Math.sin(now * .37), 1.08 + .12 * Math.sin(now * .61)), .3 * Math.sin(now * .4), .07); yield; } }
-  else if (want === 1) { light(-1); aim(V(1.0, -.42, .92), .5 + .35 * Math.sin(now * .45), .06 + .05 * Math.sin(now * 1.3)); yield; }
+  else if (want === 1) { light(-1); free = false; aim(V(1.0, -.42, .92), .5 + .35 * Math.sin(now * .45), .06 + .05 * Math.sin(now * 1.3)); yield; }
   else if (want === 2) { light(-1); const p = above(STAND, GRAB); yield* take(speaker, p, 0, .09, .0274 * SCALE, .2); while (want === 2) { aim(V(.92, -.74, 1.09), (apart ? -.75 : -.2) + (apart ? .25 : .45) * Math.sin(now * .55)); yield; } while (gap > .02) yield; yield* put(p, 0, .09, .2); }
-  else { light(0); yield* wait(.15); light(1); const b = feed[0], over = above(cartonGrip(PICK), .3); // wait for the box-ready signal
-    while (want === 3 && (b.position.x < PICK.x - .003 || b.scale.x < 1)) { aim(over, 0, BD + .06); yield; } if (want !== 3) continue;
+  else { light(0); yield* wait(.15); light(1); const b = feed[0], over = above(cartonGrip(PICK), .3); yield* go(over, 0, BD + .06, .06); // wait for the box-ready signal
+    while (want === 3 && (b.position.x < PICK.x - .003 || b.scale.x < 1)) yield; if (want !== 3) continue;
     feed.shift(); busy = 1; light(2); yield* take(b, cartonGrip(b.position), 0, BD + .06, BD, .32); busy = 0; spawn();
     const sl = slot(onPallet.length), w = V(PAL.x + sl.p.x, PAL.y + sl.p.y, sl.p.z); light(3);
     yield* put(cartonGrip(w), sl.yaw, BD + .03, .3, () => { pal.attach(b); b.position.copy(sl.p); b.rotation.set(0, 0, sl.yaw); }, .01);
     onPallet.push(b); light(4); $('#count').textContent = ++count; yield* wait(.25); light(5); if (onPallet.length === 10) yield* swap(); else yield* wait(.12); light(6); yield* wait(.12); } } }
 const mind = brain();
 
-const damp = (k, time, max, dt) => { const w = 2 / time, x = w * dt, e = 1 / (1 + x + .48 * x * x + .235 * x * x * x), c = clamp(tip[k] - goal[k], -max * time, max * time), t = (vel[k] + w * c) * dt; tip[k] = tip[k] - c + (c + t) * e; vel[k] = (vel[k] - w * t) * e; };
+const damp = (k, time, max, dt) => { [tip[k], vel[k]] = follow(tip[k], vel[k], goal[k], time, max, dt); };
+// The point in space right under the cursor. The gripper works in an upright plane in front of the robot that bulges around its base, so the arm never folds into itself.
+const PLANE = -.35, KEEP = .75, LOW = .3, ray = new T.Raycaster(), ndc = m => new T.Vector2(m.x / W * 2 - 1, 1 - m.y / H * 2);
+const under = m => { ray.setFromCamera(ndc(m), cam); const {origin: o, direction: d} = ray.ray, p = V(0, 0, 0); ray.ray.at((PLANE - o.y) / d.y, p);
+  if (Math.hypot(p.x, p.y) < KEEP) { const A = d.x * d.x + d.y * d.y, B = o.x * d.x + o.y * d.y; ray.ray.at((-B - Math.sqrt(B * B - A * (o.x * o.x + o.y * o.y - KEEP * KEEP))) / A, p); }
+  p.z = Math.max(p.z, LOW); const a = Math.atan2(p.y, p.x), r = Math.hypot(p.x, p.y) - A1, z = p.z - SHOULDER, f = Math.min(1, (L1 + L2 + WRIST - .01) / Math.hypot(r, z)); // out of reach: stretch toward it
+  const R1 = A1 + r * f; return V(R1 * Math.cos(a), R1 * Math.sin(a), SHOULDER + z * f); };
 const step = dt => { if (want !== 3 && tripped) { tripped = false; signal(); } if (want !== 3) busy = 0; run += ((tripped ? 0 : 1) - run) * Math.min(1, dt * 8); if (run < .002) run = 0; dt *= run; if (want) { job = -1; nav = false; }
-  now += dt; slide(dt); hints(dt); mind.next(); damp('a', .3, 2.6, dt); damp('r', .26, 2, dt); damp('z', .24, 2, dt); yaw += (yawGoal - yaw) * Math.min(1, dt * 7); jaw += clamp(jawGoal - jaw, -dt * .7, dt * .7);
+  now += dt; slide(dt); hints(dt); mind.next(); flow();
+  tracking &&= free && !!mouse; chase = Math.min(1, chase + dt * 2.5); const lag = mix(.28, .07, chase); damp('a', lag, 8, dt); damp('r', lag, 7, dt); damp('z', lag, 7, dt); // ease in, then stay on the cursor
+  lean += clamp((free && !(mouse && hot >= 0) ? 1 : 0) - lean, -dt * 5, dt * 5); if (free) tip.z = Math.max(tip.z, .72 * clamp((.6 - Math.hypot(tip.r * Math.cos(tip.a) - STAND.x, tip.r * Math.sin(tip.a) - STAND.y)) / .2, 0, 1)); // lift over the speaker
+  yaw += (yawGoal - yaw) * Math.min(1, dt * 14); jaw += clamp(jawGoal - jaw, -dt * .7, dt * .7);
   if (held) { const c = Math.cos(yaw + heldYaw - held.rotation.z), t = tipXYZ(); held.position.copy(t).add(V(0, 0, hold.z)); held.rotation.z = yaw + heldYaw; }
   feed.forEach((b, i) => { b.position.x = Math.min(PICK.x - (i + busy) * GAP, b.position.x + dt * .6); b.scale.setScalar(Math.min(1, b.scale.x + dt * 5)); });
   for (const b of boxes) { const s = b.userData.shade; s.material.opacity = .75 * clamp(1 - b.position.z / .35, .15, 1); } };
@@ -165,27 +178,28 @@ const step = dt => { if (want !== 3 && tripped) { tripped = false; signal(); } i
 const views = [ // camera, look at, share of the screen the robot moves aside
   {p: V(1.5, -5.9, 1.6), t: V(.5, 0, .84), side: 0, up: .04}, {p: V(2.55, -3.1, 1.15), t: V(.94, -.36, 1.12), side: .24, up: .2},
   {p: V(1.2, -3.35, 1.3), t: V(.9, -.8, 1.08), side: .31, up: .22}, {p: V(5.6, -2.7, 2.9), t: V(.45, .32, .68), side: .2, up: .24}];
-const st = $$('.st'); let W, H, tops, scale = 1, s = 0;
-const size = () => { W = innerWidth; H = innerHeight; R.setPixelRatio(Math.min(devicePixelRatio, 2) * scale); R.setSize(W, H, false); tops = [...st.map(e => e.offsetTop), $('.over').offsetTop]; };
+const st = $$('.st'); let W, H, tops, ratio = 1, scale = 1, s = 0;
+const size = () => { W = innerWidth; H = innerHeight; ratio = Math.min(devicePixelRatio, 2, Math.sqrt(3.7e6 / (W * H))) * scale; R.setPixelRatio(ratio); // at most 3.7 million pixels, so 4K screens stay smooth
+  R.setSize(W, H, false); tops = [...st.map(e => e.offsetTop), $('.over').offsetTop]; };
 const progress = () => { const y = scrollY; for (let i = 0; i < 3; i++) if (y < tops[i + 1]) return i + clamp((y - tops[i + 1] + H) / H, 0, 1); return 3; };
 const smooth = x => x * x * (3 - 2 * x), at = V(0, 0, 0);
 const look = () => { const i = Math.min(2, Math.floor(s)), f = smooth(s - i), a = views[i], b = views[i + 1], narrow = W < 761, k = narrow ? clamp(1.12 / (W / H), 1, 2.3) * (s < .5 ? .86 : .8) : clamp(1.62 / (W / H), 1, 1.6);
   at.lerpVectors(a.t, b.t, f); cam.position.lerpVectors(a.p, b.p, f).sub(at).multiplyScalar(k).applyAxisAngle(cam.up, -par * .22 * Math.max(0, 1 - s)).add(at); cam.aspect = W / H; cam.lookAt(at);
   cam.setViewOffset(W, H, narrow ? 0 : -W * mix(a.side, b.side, f), narrow ? H * mix(a.up, b.up, f) : 0, W, H); line.visible = s > 2.35; for (const k of picks) { k.ring.visible = s < .5; if (paused) { k.ring.scale.setScalar(1); k.ring.material.opacity = clicked ? 0 : .6; k.o.scale.setScalar(k.base); } } stand.visible = !narrow || s < .5; speaker.visible = held === speaker || stand.visible || s > 1.5; for (const b of boxes) b.visible = b.userData.shade.visible = s < (narrow ? .5 : 1.4); };
 
-const ray = new T.Raycaster(), plane = new T.Plane(V(0, 1, 0), .35), hit = V(0, 0, 0), ndc = e => new T.Vector2(e.clientX / W * 2 - 1, 1 - e.clientY / H * 2);
-const pickAt = e => { ray.setFromCamera(ndc(e), cam); let o = ray.intersectObjects(picks.map(k => k.o), true)[0]?.object; while (o && !picks.some(k => k.o === o)) o = o.parent; return picks.findIndex(k => k.o === o); };
-addEventListener('pointermove', e => { if (want || e.pointerType === 'touch') return; px = e.clientX / W - .5; hot = pickAt(e); $('.hero').style.cursor = hot < 0 ? '' : 'pointer'; ray.setFromCamera(ndc(e), cam); if (!ray.ray.intersectPlane(plane, hit)) return;
-  const a = clamp(Math.atan2(-.35 + (.5 - e.clientX / W) * .5, Math.max(.3, hit.x)), -1.1, .6), r = clamp(hit.x, .75, 1.6); pointer = V(r * Math.cos(a), r * Math.sin(a), clamp(hit.z, .4, 1.4)); });
-document.addEventListener('pointerleave', () => { pointer = null; hot = -1; px = 0; });
-$('.hero').addEventListener('click', e => { if (e.target.closest('a')) return; const i = pickAt(e); if (i < 0) return; clicked = true; dirty = true; if (paused) return visit(picks[i].to); job = i; nav = true; });
+const pickAt = m => { ray.setFromCamera(ndc(m), cam); let o = ray.intersectObjects(picks.map(k => k.o), true)[0]?.object; while (o && !picks.some(k => k.o === o)) o = o.parent; return picks.findIndex(k => k.o === o); };
+// Only note where the cursor is. under() turns it into a robot position on every frame, so it stays right while the camera drifts or the page scrolls.
+addEventListener('pointermove', e => { if (e.pointerType === 'touch') return; mouse = {x: e.clientX, y: e.clientY}; px = mouse.x / W - .5; if (want) return; hot = pickAt(mouse); $('.hero').style.cursor = hot < 0 ? '' : 'pointer'; });
+document.addEventListener('pointerleave', () => { mouse = null; hot = -1; px = 0; });
+$('.hero').addEventListener('click', e => { if (e.target.closest('a')) return; const i = pickAt({x: e.clientX, y: e.clientY}); if (i < 0) return; clicked = true; dirty = true; if (paused) return visit(picks[i].to); job = i; nav = true; });
 $$('.keys a').forEach(a => { for (const e of ['pointerenter', 'focus']) a.addEventListener(e, () => job = +a.dataset.box); for (const e of ['pointerleave', 'blur']) a.addEventListener(e, () => job = -1); });
 
 // ---------- Loop ----------
 let paused = calm.matches, last = 0, slow = 0, frames = 0;
-const frame = t => { requestAnimationFrame(frame); const raw = (t - last) / 1000, dt = Math.min(.033, raw); last = t; if (document.hidden || scrollY > tops[4]) return;
+const frame = t => { requestAnimationFrame(frame); const raw = (t - last) / 1000, dt = Math.min(.1, raw); last = t; if (document.hidden || scrollY > tops[4]) return;
   if (paused) { const n = Math.round(progress()); if (n === s && !dirty) return; dirty = false; s = n; if (want !== n) { want = n; for (let i = 0; i < (n === 3 ? 1300 : 200); i++) step(1 / 60); } }
-  else { s += (progress() - s) * Math.min(1, dt * 9); want = Math.round(s); step(dt); if (frames++ > 20 && raw < .2) { slow = slow * .95 + raw * .05; if (slow > .03 && scale > .6) { scale -= .2; slow = .016; frames = 0; size(); } } }
+  else { s += (progress() - s) * Math.min(1, dt * 9); want = Math.round(s); const n = Math.ceil(dt * 60 - .1) || 1; for (let i = 0; i < n; i++) step(dt / n); // slow screens take several small steps, so the robot keeps real time
+    if (frames++ > 20 && raw < .2) { slow = slow * .95 + raw * .05; if (slow > (ratio > 1.05 ? .021 : .03) && scale > .6) { scale -= .2; slow = .016; frames = 0; size(); } } }
   look(); pose(); R.render(scene, cam); };
 let dirty = true;
 const open = $('#apart'); open.hidden = false; open.addEventListener('click', () => { apart = !apart; open.textContent = apart ? 'Put it back together' : 'Take it apart'; if (paused) { for (let i = 0; i < 200; i++) step(1 / 60); dirty = true; } });
