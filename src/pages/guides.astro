@@ -9,7 +9,7 @@ const series = [
   {
     id: 'machine-tending', name: 'Robot Machine Tending',
     about: 'Plan a cell where a robot loads machines. All you need is a calculator.',
-    next: 'How a Robot and a Machine Talk to Each Other',
+    next: 'Storing Parts for Unattended Running',
     guides: [
       { code: 'MT-01', file: 'MT-01_Machine-Tending-Rate-Math.pdf', title: 'Machine Tending Rate Math', pages: 14,
         text: 'Work out, before anything is built, whether a robot cell can make enough parts.',
@@ -17,12 +17,15 @@ const series = [
       { code: 'MT-02', file: 'MT-02_Sizing-a-Robot-Gripper.pdf', title: 'Sizing a Robot Gripper', pages: 13,
         text: 'Work out how hard a gripper must squeeze so the part never slips, and whether the robot can carry it all.',
         learn: 'Grip force, friction, safety factors, payload' },
+      { code: 'MT-03', file: 'MT-03_How-a-Robot-and-a-Machine-Talk-to-Each-Other.pdf', title: 'How a Robot and a Machine Talk to Each Other', pages: 12,
+        text: 'Follow the signals a robot and a machine swap during a part change, and plan for the day one is late.',
+        learn: 'Handshakes, interlocks, timeouts, testing' },
     ],
   },
   {
     id: 'roboguide', name: 'ROBOGUIDE V10',
     about: 'Learn FANUC’s robot simulation software from the first click. Each guide builds on the practice cell from the one before. You need a PC with ROBOGUIDE V10 and a license.',
-    next: 'Parts That Move: Pick and Place on Screen',
+    next: 'Putting a Robot on a Rail',
     guides: [
       { code: 'RG-01', file: 'RG-01_Getting-Started-with-ROBOGUIDE-V10.pdf', title: 'Getting Started with ROBOGUIDE V10', pages: 20,
         text: 'Your first hour: make a workcell, find your way around, move the robot and save your work.',
@@ -39,6 +42,24 @@ const series = [
       { code: 'RG-05', file: 'RG-05_Your-First-Robot-Program.pdf', title: 'Your First Robot Program', pages: 11,
         text: 'Teach three points, run the program, read the cycle time, and make it faster by changing one number.',
         learn: 'Joint and linear moves, the teach pendant, run time' },
+      { code: 'RG-06', file: 'RG-06_Parts-That-Move.pdf', title: 'Parts That Move', pages: 15,
+        text: 'Load a part, tell the cell where it can sit, and make the robot pick it up and put it down.',
+        learn: 'Attaching parts, Pickup and Drop, simulation programs' },
+      { code: 'RG-07', file: 'RG-07_Reach-and-Collision-Checks.pdf', title: 'Reach and Collision Checks', pages: 13,
+        text: 'Find out whether the robot can get to every point, and whether it touches anything on the way.',
+        learn: 'Testing reach, collision detection, fixing a failed check' },
+      { code: 'RG-08', file: 'RG-08_Measuring-Cycle-Time.pdf', title: 'Measuring Cycle Time', pages: 12,
+        text: 'Find out how long the job takes, where the seconds go, and which change saves the most.',
+        learn: 'The Profiler, time per program line, parts per hour' },
+      { code: 'RG-10', file: 'RG-10_Robot-Signals-and-the-IO-Panel.pdf', title: 'Robot Signals and the I/O Panel', pages: 9,
+        text: 'Make the robot wait for a signal, send one back, and play the part of the machine yourself.',
+        learn: 'Inputs and outputs, WAIT lines, the I/O Panel' },
+      { code: 'RG-11', file: 'RG-11_Making-the-Cell-Look-Alive.pdf', title: 'Making the Cell Look Alive: Doors, Clamps and Object I/O', pages: 12,
+        text: 'Give a machine a moving door, let the robot open it, and let the door say when it is open.',
+        learn: 'Links, signal-driven motion, what a door adds to the cycle' },
+      { code: 'RG-12', file: 'RG-12_Writing-Programs-Offline-as-Text-Files.pdf', title: 'Writing Programs Offline as Text Files', pages: 11,
+        text: 'Export a robot program as text, write a new one in a text editor, load it and run it.',
+        learn: 'LS files, program templates, reading load errors' },
     ],
   },
 ];
@@ -140,6 +161,7 @@ const start = rate(3, 400);
   .guides p { margin-top: var(--s2); }
   .get { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2) var(--s4); }
   .guides .get { margin-top: var(--s4); }
+  .guides .get span { flex-basis: 100%; }
 
   .try { background: var(--ink); color: var(--paper); }
   .try h2 { color: inherit; font-size: clamp(2.25rem, 1.6rem + 2.6vw, 3.75rem); }
