@@ -92,7 +92,8 @@ let stand; const STAND = V(.86, -.98, .42), GRAB = .122 * SCALE; { const g = new
 speaker.position.copy(STAND);
 // Things a visitor can click on the first screen. Each gets a ring that pops on the floor until the first click.
 const ringAt = (x, y, r) => { const m = new T.Mesh(new T.RingGeometry(r * .86, r, 56), new T.MeshBasicMaterial({color: 0x0057b8, transparent: true, opacity: 0, depthWrite: false})); m.position.set(x, y, .006); scene.add(m); return m; };
-const picks = [...boxes.map((o, i) => ({o, p: V(o.userData.home.x, o.userData.home.y, BH * KB - .045), yaw: o.userData.yaw, open: .3, shut: BD * KB, lift: .26, to: ['#speaker', '#videos', '#training'][i], base: KB, pop: 0, ring: ringAt(o.userData.home.x, o.userData.home.y, .36)})),
+const visit = to => to[0] === '#' ? $(to).scrollIntoView() : location.assign(to);
+const picks = [...boxes.map((o, i) => ({o, p: V(o.userData.home.x, o.userData.home.y, BH * KB - .045), yaw: o.userData.yaw, open: .3, shut: BD * KB, lift: .26, to: ['#speaker', '#videos', '/extra'][i], base: KB, pop: 0, ring: ringAt(o.userData.home.x, o.userData.home.y, .36)})),
   {o: speaker, p: V(STAND.x, STAND.y, STAND.z + GRAB), yaw: 0, open: .09, shut: .0274 * SCALE, lift: .2, to: '#speaker', base: SCALE, pop: 0, ring: ringAt(STAND.x, STAND.y - .08, .42)}];
 let clicked = false, hot = -1, nav = false, par = 0, px = 0;
 const hints = dt => { const on = want === 0 && !clicked && job < 0; picks.forEach((k, i) => { const t = on ? (((now - i * .3) % 3.6 + 3.6) % 3.6) / .8 : 2, a = t < 1 ? Math.sin(Math.PI * t) : 0;
@@ -140,7 +141,7 @@ function* swap() { mute = true; signal(); yield* go(V(.95, .55, 1.15), 0, BD + .
 function* brain() { for (;;) {
   if (want === 0) { light(-1);
     if (job >= 0) { const i = job, k = picks[i]; yield* take(k.o, k.p, k.yaw, k.open, k.shut, k.lift); const end = now + .55;
-      while (want === 0 && (job === i || now < end)) { aim(above(k.p, .3), k.yaw + .25 * Math.sin(now * 1.4)); if (nav && now > end) { nav = false; job = -1; $(k.to).scrollIntoView(); } yield; } yield* put(k.p, k.yaw, k.open, k.lift); }
+      while (want === 0 && (job === i || now < end)) { aim(above(k.p, .3), k.yaw + .25 * Math.sin(now * 1.4)); if (nav && now > end) { nav = false; job = -1; visit(k.to); } yield; } yield* put(k.p, k.yaw, k.open, k.lift); }
     else if (pointer) { aim(pointer, 0, .07); yield; }
     else { aim(V(1.28 + .12 * Math.sin(now * .5), -.25 + .4 * Math.sin(now * .37), 1.08 + .12 * Math.sin(now * .61)), .3 * Math.sin(now * .4), .07); yield; } }
   else if (want === 1) { light(-1); aim(V(1.0, -.42, .92), .5 + .35 * Math.sin(now * .45), .06 + .05 * Math.sin(now * 1.3)); yield; }
@@ -177,7 +178,7 @@ const pickAt = e => { ray.setFromCamera(ndc(e), cam); let o = ray.intersectObjec
 addEventListener('pointermove', e => { if (want || e.pointerType === 'touch') return; px = e.clientX / W - .5; hot = pickAt(e); $('.hero').style.cursor = hot < 0 ? '' : 'pointer'; ray.setFromCamera(ndc(e), cam); if (!ray.ray.intersectPlane(plane, hit)) return;
   const a = clamp(Math.atan2(-.35 + (.5 - e.clientX / W) * .5, Math.max(.3, hit.x)), -1.1, .6), r = clamp(hit.x, .75, 1.6); pointer = V(r * Math.cos(a), r * Math.sin(a), clamp(hit.z, .4, 1.4)); });
 document.addEventListener('pointerleave', () => { pointer = null; hot = -1; px = 0; });
-$('.hero').addEventListener('click', e => { if (e.target.closest('a')) return; const i = pickAt(e); if (i < 0) return; clicked = true; dirty = true; if (paused) return $(picks[i].to).scrollIntoView(); job = i; nav = true; });
+$('.hero').addEventListener('click', e => { if (e.target.closest('a')) return; const i = pickAt(e); if (i < 0) return; clicked = true; dirty = true; if (paused) return visit(picks[i].to); job = i; nav = true; });
 $$('.keys a').forEach(a => { for (const e of ['pointerenter', 'focus']) a.addEventListener(e, () => job = +a.dataset.box); for (const e of ['pointerleave', 'blur']) a.addEventListener(e, () => job = -1); });
 
 // ---------- Loop ----------
