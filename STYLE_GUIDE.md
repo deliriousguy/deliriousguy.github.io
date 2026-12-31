@@ -30,7 +30,7 @@ Yellow never carries small text. Text is ink on floor, steel or yellow, or white
 
 ## Signature element per page
 - Home: the FANUC M-20D/25 cell, with the palletizing program and the light curtain you can break.
-- Guides: the "Can one robot keep up?" calculator, using the math from guide MT-01 (`src/scripts/rate.js`).
+- Training: the class program you can run line by line, and the "Can one robot keep up?" calculator, using the math from guide MT-01 (`src/scripts/rate.js`).
 - Inner pages: a black title block, then plain sections. Real photos and whiteboards, never stock art.
 
 ## Rules
