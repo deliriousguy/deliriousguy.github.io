@@ -42,7 +42,7 @@ const person = {
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <header class="bar">
-    <a class="logo" href="/">jlb-robotics.me</a>
+    <a href="/" aria-current={path === '/' ? 'page' : undefined}>Home</a>
     <nav aria-label="Main">
       {menu.map(([href, name]) => <a href={href} aria-current={href === path ? 'page' : undefined}>{name}</a>)}
       <a class="cta" href="/#contact">Contact</a>
