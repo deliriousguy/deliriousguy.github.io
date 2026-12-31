@@ -93,7 +93,7 @@ speaker.position.copy(STAND);
 // Things a visitor can click on the first screen. Each gets a ring that pops on the floor until the first click.
 const ringAt = (x, y, r) => { const m = new T.Mesh(new T.RingGeometry(r * .86, r, 56), new T.MeshBasicMaterial({color: 0x0057b8, transparent: true, opacity: 0, depthWrite: false})); m.position.set(x, y, .006); scene.add(m); return m; };
 const visit = to => to[0] === '#' ? $(to).scrollIntoView() : location.assign(to);
-const picks = [...boxes.map((o, i) => ({o, p: V(o.userData.home.x, o.userData.home.y, BH * KB - .045), yaw: o.userData.yaw, open: .3, shut: BD * KB, lift: .26, to: ['#speaker', '#videos', '/extra'][i], base: KB, pop: 0, ring: ringAt(o.userData.home.x, o.userData.home.y, .36)})),
+const picks = [...boxes.map((o, i) => ({o, p: V(o.userData.home.x, o.userData.home.y, BH * KB - .045), yaw: o.userData.yaw, open: .3, shut: BD * KB, lift: .26, to: ['#speaker', '#videos', '/training'][i], base: KB, pop: 0, ring: ringAt(o.userData.home.x, o.userData.home.y, .36)})),
   {o: speaker, p: V(STAND.x, STAND.y, STAND.z + GRAB), yaw: 0, open: .09, shut: .0274 * SCALE, lift: .2, to: '#speaker', base: SCALE, pop: 0, ring: ringAt(STAND.x, STAND.y - .08, .42)}];
 let clicked = false, hot = -1, nav = false, par = 0, px = 0;
 const hints = dt => { const on = want === 0 && !clicked && job < 0; picks.forEach((k, i) => { const t = on ? (((now - i * .3) % 3.6 + 3.6) % 3.6) / .8 : 2, a = t < 1 ? Math.sin(Math.PI * t) : 0;

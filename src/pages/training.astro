@@ -1,0 +1,340 @@
+---
+import { statSync } from 'node:fs';
+import Layout from '../layouts/Layout.astro';
+import '../styles/inner.css';
+import { rate } from '../scripts/rate.js';
+
+// To add a guide: put the PDF in public/downloads, its cover in public/assets/img/guides, and one entry in this list.
+const series = [
+  {
+    id: 'machine-tending', name: 'Robot Machine Tending',
+    about: 'Plan a cell where a robot loads machines. All you need is a calculator.',
+    next: 'Storing Parts for Unattended Running',
+    guides: [
+      { code: 'MT-01', file: 'MT-01_Machine-Tending-Rate-Math.pdf', title: 'Machine Tending Rate Math', pages: 14,
+        text: 'Work out, before anything is built, whether a robot cell can make enough parts.',
+        learn: 'Takt time, cycle time, OEE, finding the bottleneck' },
+      { code: 'MT-02', file: 'MT-02_Sizing-a-Robot-Gripper.pdf', title: 'Sizing a Robot Gripper', pages: 13,
+        text: 'Work out how hard a gripper must squeeze so the part never slips, and whether the robot can carry it all.',
+        learn: 'Grip force, friction, safety factors, payload' },
+      { code: 'MT-03', file: 'MT-03_How-a-Robot-and-a-Machine-Talk-to-Each-Other.pdf', title: 'How a Robot and a Machine Talk to Each Other', pages: 12,
+        text: 'Follow the signals a robot and a machine swap during a part change, and plan for the day one is late.',
+        learn: 'Handshakes, interlocks, timeouts, testing' },
+    ],
+  },
+  {
+    id: 'roboguide', name: 'ROBOGUIDE V10',
+    about: 'Learn FANUC’s robot simulation software from the first click. Each guide builds on the practice cell from the one before. You need a PC with ROBOGUIDE V10 and a license.',
+    next: 'Putting a Robot on a Rail',
+    guides: [
+      { code: 'RG-01', file: 'RG-01_Getting-Started-with-ROBOGUIDE-V10.pdf', title: 'Getting Started with ROBOGUIDE V10', pages: 20,
+        text: 'Your first hour: make a workcell, find your way around, move the robot and save your work.',
+        learn: 'The Robot Creation Wizard, the screen, the 3D view' },
+      { code: 'RG-02', file: 'RG-02_Building-a-Cell-Adding-and-Placing-Objects.pdf', title: 'Building a Cell: Adding and Placing Objects', pages: 12,
+        text: 'Put tables, a fence and a machine-sized box around the robot, and place them exactly.',
+        learn: 'Positions, simple shapes, planning a layout' },
+      { code: 'RG-03', file: 'RG-03_Bringing-In-CAD-Models.pdf', title: 'Bringing In CAD Models', pages: 11,
+        text: 'Replace the plain boxes with real 3D models, then check their size, position and color.',
+        learn: 'STEP and STL files, units, origins' },
+      { code: 'RG-04', file: 'RG-04_Grippers-and-Tool-Frames.pdf', title: 'Grippers and Tool Frames', pages: 14,
+        text: 'Tell the robot where its working point is, and set up a gripper of your own.',
+        learn: 'Tool center point, UTool, moving jaws' },
+      { code: 'RG-05', file: 'RG-05_Your-First-Robot-Program.pdf', title: 'Your First Robot Program', pages: 11,
+        text: 'Teach three points, run the program, read the cycle time, and make it faster by changing one number.',
+        learn: 'Joint and linear moves, the teach pendant, run time' },
+      { code: 'RG-06', file: 'RG-06_Parts-That-Move.pdf', title: 'Parts That Move', pages: 15,
+        text: 'Load a part, tell the cell where it can sit, and make the robot pick it up and put it down.',
+        learn: 'Attaching parts, Pickup and Drop, simulation programs' },
+      { code: 'RG-07', file: 'RG-07_Reach-and-Collision-Checks.pdf', title: 'Reach and Collision Checks', pages: 13,
+        text: 'Find out whether the robot can get to every point, and whether it touches anything on the way.',
+        learn: 'Testing reach, collision detection, fixing a failed check' },
+      { code: 'RG-08', file: 'RG-08_Measuring-Cycle-Time.pdf', title: 'Measuring Cycle Time', pages: 12,
+        text: 'Find out how long the job takes, where the seconds go, and which change saves the most.',
+        learn: 'The Profiler, time per program line, parts per hour' },
+      { code: 'RG-10', file: 'RG-10_Robot-Signals-and-the-IO-Panel.pdf', title: 'Robot Signals and the I/O Panel', pages: 9,
+        text: 'Make the robot wait for a signal, send one back, and play the part of the machine yourself.',
+        learn: 'Inputs and outputs, WAIT lines, the I/O Panel' },
+      { code: 'RG-11', file: 'RG-11_Making-the-Cell-Look-Alive.pdf', title: 'Making the Cell Look Alive: Doors, Clamps and Object I/O', pages: 12,
+        text: 'Give a machine a moving door, let the robot open it, and let the door say when it is open.',
+        learn: 'Links, signal-driven motion, what a door adds to the cycle' },
+      { code: 'RG-12', file: 'RG-12_Writing-Programs-Offline-as-Text-Files.pdf', title: 'Writing Programs Offline as Text Files', pages: 11,
+        text: 'Export a robot program as text, write a new one in a text editor, load it and run it.',
+        learn: 'LS files, program templates, reading load errors' },
+    ],
+  },
+];
+const size = file => (statSync(`public/downloads/${file}`).size / 1e6).toFixed(1) + ' MB';
+const start = rate(3, 400);
+
+const training = [
+  { date: 'December 2026', name: 'A.A.S., Robotics - Automated Manufacturing', by: 'Lone Star College North Harris, Houston' },
+  { date: 'October 2026', name: 'FANUC HandlingTool Operation and Programming', by: 'FANUC America Houston Training Center. Four days on an M-20iB/25 with a pneumatic gripper and an R-30iB Plus controller, covering frames, registers, servo motors and pulse coders, alarm diagnostics and file handling.' },
+  { date: 'May to July 2026', name: 'Universal Robots e-Series Core, Pro and Application tracks', by: 'Universal Robots Academy, plus the UR20 and UR30 e-Learning.' },
+];
+// MAIN_PROD as it was written on the whiteboard in class
+const program = ['UFRAME_NUM=0', 'UTOOL_NUM=1', 'R[1]=0', 'PR[9]=PR[19]', 'J PR[1] 100% FINE', 'LBL[1]', 'CALL PICK_BOX', 'CALL PLACE_BOX', 'PR[9,3]=PR[9,3]+300', 'R[1]=R[1]+1', 'IF R[1]<5, JMP LBL[1]'];
+const boards = [
+  { img: 'whiteboard-timer', big: true, alt: 'Whiteboard with a cycle timer program beside a register reset loop named REG_RESET', name: 'Cycle timing and register reset', text: 'A timer measures the cycle, and a loop clears registers through indirect addressing: <code>R[R[1]]=0</code>.' },
+  { img: 'whiteboard-frames', big: true, alt: 'Whiteboard with user frame offset equations and sketches of a tool, a table and two angled blocks', name: 'Coordinate systems', text: 'Working in joint, world, user, tool and jog frames, and shifting a user frame through position register elements.' },
+  { img: 'whiteboard-user-frames', alt: 'Whiteboard sketch of a flat block labeled Brown UF=1 and a tilted block labeled White UF=2 on one table', name: 'Two frames on one fixture', text: 'One user frame for the flat workpiece (<code>UF=1</code>) and another for the tilted one (<code>UF=2</code>).' },
+];
+---
+<Layout title="Training and guides | Jeffery Baker" description="Jeffery Baker’s robot training with FANUC and Universal Robots, plus free automation guides to download: robot machine tending and FANUC ROBOGUIDE V10, step by step." path="/training">
+<div class="page-title">
+  <div class="text">
+    <h1>Training</h1>
+    <p class="lead">What I have trained on, and free guides you can train with.</p>
+    <div class="actions">
+      <a class="button" href="#guides">Get the guides</a>
+      <a class="button quiet" href="#mine">See my training</a>
+    </div>
+  </div>
+  <img src="/assets/img/fanuc-m20ib-1200.webp" srcset="/assets/img/fanuc-m20ib-640.webp 640w, /assets/img/fanuc-m20ib-1200.webp 1200w" sizes="(min-width: 56rem) 50vw, 100vw" width="1200" height="1267" alt="Yellow FANUC M-20iB/25 robot arm with a gripper in the fenced training cell at FANUC America in Houston">
+</div>
+
+<section class="section" aria-labelledby="mine">
+  <div class="wrap">
+    <h2 id="mine" class="big">My training</h2>
+    <ol class="log">
+      {training.map(t => <li><p class="date">{t.date}</p><div><h3>{t.name}</h3><p>{t.by}</p></div></li>)}
+    </ol>
+  </div>
+</section>
+
+<section class="section class" aria-labelledby="class">
+  <div class="wrap">
+    <h2 id="class" class="big">Run the program from class</h2>
+    <p>This is the main program from the whiteboard at FANUC. It stacks five boxes, and one position register raises the drop point 300 mm after each box. Press Run, or step through it one line at a time.</p>
+    <div class="runner" id="runner">
+      <div class="pendant">
+        <p class="prog">MAIN_PROD</p>
+        <ol>{program.map(l => <li><code>{l}</code></li>)}</ol>
+        <div class="keys" hidden><button type="button" id="run">Run</button><button type="button" id="step">Step</button><button type="button" id="reset">Reset</button></div>
+      </div>
+      <div class="cell">
+        <dl><div><dt>Boxes, <code>R[1]</code></dt><dd id="count">5</dd></div><div><dt>Drop point raised</dt><dd><span id="height">1500</span> mm</dd></div></dl>
+        <div class="stack-of" aria-hidden="true">{[5, 4, 3, 2, 1].map(n => <i>{n}</i>)}</div>
+        <p id="now" aria-live="polite">Five boxes stacked. The program ends.</p>
+      </div>
+      <figure>
+        <img src="/assets/img/whiteboard-pick-place-1280.webp" srcset="/assets/img/whiteboard-pick-place-640.webp 640w, /assets/img/whiteboard-pick-place-1280.webp 1280w" sizes="(min-width: 72rem) 72rem, 95vw" width="1280" height="640" loading="lazy" alt="Whiteboard with the MAIN_PROD and PICK_BOX program listings, and a sketch of five boxes stacked beside a conveyor">
+        <figcaption>The whiteboard it came from. <code>PICK_BOX</code> opens and closes the gripper with robot output <code>RO[7]</code>.</figcaption>
+      </figure>
+    </div>
+    <div class="boards">
+      {boards.map(b => <article>
+        <img src={`/assets/img/${b.img}-640.webp`} srcset={b.big && `/assets/img/${b.img}-640.webp 640w, /assets/img/${b.img}-1280.webp 1280w`} sizes="(min-width: 56rem) 23rem, 90vw" width="640" height="320" loading="lazy" alt={b.alt}>
+        <h3>{b.name}</h3><p set:html={b.text} />
+      </article>)}
+    </div>
+  </div>
+</section>
+
+<section class="yours" aria-labelledby="guides">
+  <div class="wrap">
+    <h2 id="guides">Now it is your turn</h2>
+    <div>
+      <p class="lead">I write free guides on automation in plain language. Download one, work through it, and use it on your next cell.</p>
+      <p class="jump">{series.map((s, i) => <a href={`#${s.id}`}>Series {i + 1}: {s.name}, {s.guides.length} guides</a>)}</p>
+    </div>
+  </div>
+</section>
+
+{series.map((s, i) => <>
+  <section class="section" aria-labelledby={s.id}>
+    <div class="wrap">
+      <div class="intro">
+        <h2 id={s.id} class="big"><span>Series {i + 1}</span> {s.name}</h2>
+        <p>{s.about}</p>
+      </div>
+      <ol class="guides">
+        {s.guides.map(g => <li>
+          <img src={`/assets/img/guides/${g.code.toLowerCase()}.webp`} width="640" height="519" loading="lazy" alt="">
+          <div>
+            <h3>{g.title}</h3>
+            <p>{g.text}</p>
+            <p class="learn"><strong>You will learn:</strong> {g.learn}</p>
+          </div>
+          <p class="get">
+            <a class="button blue" href={`/downloads/${g.file}`} download data-goatcounter-click={`download-${g.code}`} aria-label={`Download ${g.title}, PDF`}>Download the PDF</a>
+            <span>{g.code}, {g.pages} pages, {size(g.file)}</span>
+          </p>
+        </li>)}
+        <li class="soon"><p>Next in this series</p><h3>{s.next}</h3></li>
+      </ol>
+    </div>
+  </section>
+  {i === 0 && <section class="section try" aria-labelledby="try">
+    <div class="wrap">
+      <h2 id="try">Can one robot keep up?</h2>
+      <p>This is the math from Machine Tending Rate Math. Add machines or shorten the cut, and watch where the robot runs out of time.</p>
+      <div class="controls">
+        <div><label for="machines">Machines: <output id="machines-now" for="machines">3</output></label><input id="machines" type="range" min="1" max="6" value="3" autocomplete="off"></div>
+        <div><label for="cut">Cutting time: <output id="cut-now" for="cut">400</output> seconds</label><input id="cut" type="range" min="100" max="800" step="20" value="400" autocomplete="off"></div>
+      </div>
+      <div class="result">
+        <p class="busy"><span id="busy">{start.busy}%</span> robot busy</p>
+        <p class="verdict" aria-live="polite"><span id="verdict">{start.verdict}</span> <span id="per-hour">{start.perHour} parts an hour at ideal speed.</span></p>
+      </div>
+      <div id="timeline" set:html={start.svg} />
+      <ul class="key">
+        <li class="k-cut">Machine cutting</li><li class="k-change">Changing the part</li><li class="k-away">Robot fetching the next part</li><li class="k-wait">Machine waiting</li>
+      </ul>
+      <p class="note">Each row is one machine and the last row is the robot, over 15 minutes. Made-up example times: the robot spends 45 seconds at the machine and 50 seconds away for each part.</p>
+    </div>
+  </section>}
+</>)}
+
+<section class="section" aria-labelledby="use">
+  <div class="wrap split">
+    <div class="stack">
+      <h2 id="use">Used one? Tell me how it went</h2>
+      <p>If a step was unclear, or there is a topic you want covered, send me a message. I also teach on video.</p>
+      <p class="get"><a class="button blue" href="/#contact">Send me a message</a> <a href="/videos">Watch the videos</a></p>
+    </div>
+    <p class="note">These are independent learning guides. They are not made or endorsed by FANUC, and they do not replace the manufacturer’s manuals, a risk assessment, or the standards that apply to a real machine. FANUC and ROBOGUIDE are names of their owner.</p>
+  </div>
+</section>
+
+<script>
+  import { rate } from '../scripts/rate.js';
+  const $ = id => document.getElementById(id);
+  const show = () => {
+    const r = rate(+$('machines').value, +$('cut').value);
+    $('machines-now').textContent = $('machines').value;
+    $('cut-now').textContent = $('cut').value;
+    $('busy').textContent = `${r.busy}%`;
+    $('verdict').textContent = r.verdict;
+    $('per-hour').textContent = `${r.perHour} parts an hour at ideal speed.`;
+    $('timeline').innerHTML = r.svg;
+  };
+  $('machines').oninput = $('cut').oninput = show;
+
+  // The class program. The robot moves are two subroutine calls, so each CALL is one step here.
+  const lines = [...document.querySelectorAll('.pendant li')], boxes = [...document.querySelectorAll('.stack-of i')].reverse();
+  let line, r1, height, boxesDown, timer;
+  const say = {5: 'Start of the loop.', 6: 'Picking a box from the conveyor.', 8: 'The next drop point is 300 mm higher.'};
+  const draw = text => {
+    lines.forEach((l, i) => i === line ? l.setAttribute('aria-current', 'step') : l.removeAttribute('aria-current'));
+    boxes.forEach((b, i) => b.classList.toggle('off', i >= boxesDown));
+    $('count').textContent = r1; $('height').textContent = height; $('now').textContent = text;
+    $('run').textContent = timer ? 'Pause' : 'Run';
+  };
+  const pause = () => { clearInterval(timer); timer = 0; };
+  const reset = () => { pause(); line = -1; r1 = height = boxesDown = 0; draw('Ready.'); };
+  const step = () => {
+    if (line === lines.length - 1 && r1 === 5) reset();
+    line = line === lines.length - 1 ? 5 : line + 1; // JMP LBL[1]
+    if (line === 7) boxesDown++;
+    if (line === 8) height += 300;
+    if (line === 9) r1++;
+    const done = line === lines.length - 1 && r1 === 5;
+    if (done) pause();
+    draw(done ? 'Five boxes stacked. The program ends.' : line === 7 ? `Box ${boxesDown} placed.` : line === 10 ? `${r1} is less than 5, so go around again.` : say[line] ?? 'Setting up.');
+  };
+  $('run').onclick = () => { if (timer) { pause(); return draw($('now').textContent); } timer = setInterval(step, 450); step(); };
+  $('step').onclick = () => { pause(); step(); };
+  $('reset').onclick = reset;
+  document.querySelector('.keys').hidden = false;
+  reset();
+</script>
+</Layout>
+<style>
+  .big { font-size: clamp(2.25rem, 1.6rem + 2.6vw, 3.75rem); line-height: .95; }
+  .note, .get span { font-size: var(--text-small); color: var(--muted); }
+  section { scroll-margin-top: 4rem; }
+
+  .page-title .text { padding: var(--s6) 1.25rem var(--s5); }
+  .page-title h1 { font-size: clamp(4rem, 2rem + 6.2vw, 8rem); line-height: .85; }
+  .page-title .lead { max-width: 26ch; }
+  .page-title > img { width: 100%; height: 20rem; object-fit: cover; object-position: 50% 25%; }
+
+  .log { padding: 0; list-style: none; }
+  .log li { display: grid; gap: var(--s2) var(--s5); padding-block: var(--s4); border-top: 1px solid var(--line); }
+  .log h3 { font-size: clamp(1.4rem, 1.2rem + 1vw, 2rem); }
+  .log h3 + p { margin-top: var(--s2); }
+  .date { color: var(--blue); font-weight: 600; }
+
+  .class { background: var(--line); }
+  .runner { display: grid; gap: var(--s4); margin-top: var(--s5); }
+  .pendant { padding: var(--s4); background: var(--ink); color: var(--paper); }
+  .prog { font: 800 1.35rem/1 var(--display); }
+  .pendant ol { margin-block: var(--s3); padding: 0; list-style-position: inside; font-variant-numeric: tabular-nums; }
+  .pendant li { padding: .2rem .6rem; }
+  .pendant li::marker { color: var(--navy-text); }
+  .pendant li[aria-current] { background: var(--yellow); color: var(--ink); }
+  .pendant li[aria-current]::marker { color: var(--ink); }
+  .keys { display: flex; flex-wrap: wrap; gap: var(--s2); }
+  .keys[hidden] { display: none; }
+  .keys button { min-width: 4.6rem; min-height: 2.75rem; padding: 0 var(--s2); border: 2px solid var(--paper); background: none; color: inherit; font: 600 1rem var(--body); cursor: pointer; }
+  .keys button:first-child { border-color: var(--yellow); background: var(--yellow); color: var(--ink); }
+  .keys button:hover { border-color: var(--paper); background: var(--paper); color: var(--ink); }
+  .pendant :focus-visible { outline-color: var(--yellow); }
+  .cell { display: grid; grid-template-columns: 1fr 9rem; grid-template-rows: 1fr auto; gap: var(--s3); }
+  .cell dl { align-self: end; }
+  .cell dt { font-weight: 600; }
+  .cell dd { margin-bottom: var(--s3); font: 900 clamp(2.5rem, 1.5rem + 4vw, 5.5rem)/.9 var(--display); letter-spacing: -.04em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .cell dd:last-child { font-size: clamp(1.75rem, 1.2rem + 2.4vw, 3.5rem); }
+  #count { font-size: clamp(4.5rem, 3rem + 7vw, 9rem); }
+  .cell > p { grid-column: 1 / -1; min-height: 3.2em; font-weight: 600; }
+  .stack-of { align-self: end; padding-inline: .75rem; border-bottom: 12px solid var(--ink); }
+  .stack-of i { display: grid; place-items: center; height: 4.25rem; border: 2px solid var(--ink); border-bottom-width: 0; background: #d0a468; font: 800 1.5rem/1 var(--display); }
+  .stack-of .off { visibility: hidden; }
+  .runner figcaption { color: var(--ink); }
+  .boards { display: grid; gap: var(--s5) var(--s4); margin-top: var(--s6); }
+  .boards h3 { margin-top: var(--s3); } .boards p { margin-top: var(--s2); }
+
+  .yours { background: var(--yellow); }
+  .yours .wrap { display: grid; gap: var(--s4) var(--s6); padding-block: var(--s6); }
+  .yours h2 { font-size: clamp(3rem, 1.6rem + 5.6vw, 6.5rem); line-height: .88; }
+  .jump { display: grid; justify-items: start; gap: var(--s1); margin-top: var(--s3); }
+  .jump a { padding-block: var(--s2); color: var(--ink); font-weight: 600; }
+
+  .intro { display: grid; gap: var(--s3) var(--s6); margin-bottom: var(--s5); }
+  .intro h2 { margin: 0; } .intro h2 span { display: block; margin-bottom: var(--s2); font-size: 1.35rem; letter-spacing: -.01em; color: var(--blue); }
+  .guides { display: grid; gap: var(--s5) var(--s4); padding: 0; list-style: none; }
+  .guides li { display: flex; flex-direction: column; }
+  .guides img { width: 100%; margin-bottom: var(--s3); border: 1px solid var(--line); }
+  .guides div p { margin-top: var(--s2); }
+  .learn { font-size: var(--text-small); }
+  .get { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2) var(--s4); }
+  .guides .get { margin-top: auto; padding-top: var(--s3); }
+  .guides .get span { flex-basis: 100%; }
+  .guides .soon { grid-column: 1 / -1; flex-flow: row wrap; align-items: baseline; gap: var(--s1) var(--s4); padding: var(--s4); border: 2px dashed var(--field-line); }
+  .soon p { color: var(--muted); }
+
+  .try { background: var(--ink); color: var(--paper); }
+  .try h2 { color: inherit; font-size: clamp(2.25rem, 1.6rem + 2.6vw, 3.75rem); }
+  .try .note { color: var(--navy-text); margin-top: var(--s3); }
+  .try :focus-visible { outline-color: var(--yellow); }
+  .controls { display: grid; gap: var(--s4) var(--s6); margin-top: var(--s5); }
+  .controls output { font-variant-numeric: tabular-nums; }
+  input[type="range"] { height: 2.75rem; padding: 0; border: 0; background: none; accent-color: var(--yellow); cursor: pointer; }
+  .result { display: grid; gap: var(--s2) var(--s6); align-items: end; margin-block: var(--s4); }
+  .busy { font-weight: 600; }
+  .busy span { display: inline-block; min-width: 2.2em; font: 900 clamp(4.5rem, 3rem + 7vw, 9rem)/.85 var(--display); letter-spacing: -.04em; font-variant-numeric: tabular-nums; color: var(--yellow); }
+  .verdict { font-size: var(--text-lead); line-height: 1.35; min-height: 5.4em; }
+  /* Tall enough for six machines, so nothing below it moves when a row is added */
+  #timeline { height: 13rem; }
+  #timeline :global(svg) { display: block; width: 100%; height: 100%; }
+  :global(.cut) { fill: #5b9bdf; } :global(.change) { fill: var(--yellow); } :global(.away) { fill: #f4f6f5; } :global(.wait) { fill: #e5483a; }
+  .key { display: flex; flex-wrap: wrap; gap: var(--s1) var(--s4); margin-top: var(--s3); padding: 0; list-style: none; font-size: var(--text-small); }
+  .key li::before { content: ""; display: inline-block; width: .9em; height: .9em; margin-right: .5em; vertical-align: -.1em; background: var(--k); }
+  .k-cut { --k: #5b9bdf; } .k-change { --k: var(--yellow); } .k-away { --k: #f4f6f5; } .k-wait { --k: #e5483a; }
+
+  @media (min-width: 40rem) {
+    .guides, .controls { grid-template-columns: 1fr 1fr; }
+    .log li { grid-template-columns: 11rem 1fr; }
+  }
+  @media (min-width: 56rem) {
+    .page-title { display: grid; grid-template-columns: 1fr 1fr; }
+    .page-title .text { align-self: center; padding-left: max(1.25rem, (100vw - 72rem) / 2); }
+    .page-title > img { height: min(38rem, 78vh); }
+    .runner { grid-template-columns: 5fr 6fr; gap: var(--s6); }
+    .runner figure { grid-column: 1 / -1; }
+    .boards, .guides { grid-template-columns: repeat(3, 1fr); }
+    .yours .wrap, .intro { grid-template-columns: 1fr 1fr; align-items: end; }
+    .result { grid-template-columns: auto 1fr; }
+    .verdict { min-height: 2.7em; }
+  }
+</style>
