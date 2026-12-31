@@ -9,7 +9,7 @@ const series = [
   {
     id: 'machine-tending', name: 'Robot Machine Tending',
     about: 'Plan a cell where a robot loads machines. All you need is a calculator.',
-    next: 'Storing Parts for Unattended Running',
+    next: 'Checking Parts Inside the Cell',
     guides: [
       { code: 'MT-01', file: 'MT-01_Machine-Tending-Rate-Math.pdf', title: 'Machine Tending Rate Math', pages: 14,
         text: 'Work out, before anything is built, whether a robot cell can make enough parts.',
@@ -20,6 +20,15 @@ const series = [
       { code: 'MT-03', file: 'MT-03_How-a-Robot-and-a-Machine-Talk-to-Each-Other.pdf', title: 'How a Robot and a Machine Talk to Each Other', pages: 12,
         text: 'Follow the signals a robot and a machine swap during a part change, and plan for the day one is late.',
         learn: 'Handshakes, interlocks, timeouts, testing' },
+      { code: 'MT-04', file: 'MT-04_Storing-Parts-for-Unattended-Running.pdf', title: 'Storing Parts for Unattended Running', pages: 12,
+        text: 'Work out how many parts a cell must hold to run alone, and how to refill it without stopping the robot.',
+        learn: 'Counting parts, drawers and trays, spacing, weight' },
+      { code: 'MT-05', file: 'MT-05_Putting-a-Robot-on-a-Rail.pdf', title: 'Putting a Robot on a Rail', pages: 12,
+        text: 'Decide whether one robot should travel between machines, and what a rail adds to the job besides the rail.',
+        learn: 'Travel time, rail length, floor or overhead, accuracy' },
+      { code: 'MT-06', file: 'MT-06_Planning-a-Robot-Cell-Layout.pdf', title: 'Planning a Robot Cell Layout', pages: 11,
+        text: 'Draw a simple layout to scale, leave room for people, and give an honest number for the floor space.',
+        learn: 'Block layouts, reach, access space, footprint' },
     ],
   },
   {
